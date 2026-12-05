@@ -1,0 +1,2413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>Idiotify Lab — AI Video Studio</title>
+<meta name="description" content="Idiotify Lab — faceless AI videos in English & Sinhala for YouTube, TikTok, Facebook and Instagram. Delivered in 1 day, script approved by you before we build." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0d0c0a;
+    --bg-2:#14120e;
+    --surface:#1a1712;
+    --surface-2:#211d16;
+    --line:#2e2a20;
+    --ink:#f4efe4;
+    --ink-2:#c9c2b0;
+    --ink-3:#948d7a;
+    --gold:#e8b33a;
+    --gold-2:#f5cd63;
+    --gold-deep:#b8860b;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Manrope","Noto Sans Sinhala",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.wordmark{font-family:"Archivo",system-ui,sans-serif}
+  a{color:var(--gold)}
+  img{max-width:100%}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Header ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,12,10,.92);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+  .wordmark{font-weight:900;font-size:24px;letter-spacing:.06em;color:var(--ink);text-decoration:none;line-height:1}
+  .wordmark span{color:var(--gold)}
+  .wordmark small{display:block;font-family:"Manrope",sans-serif;font-weight:700;font-size:10px;letter-spacing:.28em;color:var(--ink-3);margin-top:3px}
+  nav.main{display:flex;gap:4px;flex-wrap:wrap}
+  nav.main a{
+    color:var(--ink-2);text-decoration:none;font-weight:700;font-size:14px;
+    padding:10px 12px;min-height:40px;display:inline-flex;align-items:center;border-radius:8px;
+  }
+  nav.main a:hover{color:var(--gold)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:48px;padding:12px 24px;border-radius:10px;border:0;cursor:pointer;
+    font-family:"Manrope",sans-serif;font-weight:800;font-size:16px;text-decoration:none;
+    background:var(--gold);color:#171305;transition:background .15s ease, transform .15s ease;
+  }
+  .btn:hover{background:var(--gold-2)}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn.small{min-height:44px;padding:9px 18px;font-size:15px}
+  @media (max-width:640px){ nav.main{display:none} .wordmark{font-size:20px} }
+
+  /* ---------- Language toggle (EN / සිංහල) ---------- */
+  .t-si{display:none}
+  body.si .t-en{display:none}
+  body.si .t-si{display:initial}
+  body.si p.t-si,body.si h1.t-si,body.si h2.t-si,body.si span.t-si.block{display:block}
+  body.si p.pay-note span.t-si,body.si p.direct-mail span.t-si,body.si p.fine span.t-si{display:inline}
+  .lang-toggle{
+    display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface);
+  }
+  .lang-toggle button{
+    border:0;background:transparent;color:var(--ink-2);cursor:pointer;
+    font-family:"Manrope","Noto Sans Sinhala",sans-serif;font-weight:800;font-size:13.5px;
+    padding:9px 14px;min-height:40px;line-height:1;
+  }
+  .lang-toggle button.active{background:var(--gold);color:#171305}
+  .lang-toggle button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .header-actions{display:flex;align-items:center;gap:10px}
+  @media (max-width:640px){ .header-actions .btn.small{display:none} }
+
+  /* ---------- Showreel ---------- */
+  .showreel-frame{
+    position:relative;width:100%;aspect-ratio:16/9;
+    background:#000;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  }
+  .showreel-frame iframe,.showreel-frame video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+  .showreel-frame.r43{aspect-ratio:4/3}
+  .showreel-frame.r916{aspect-ratio:9/16}
+  .showreel-meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+  .showreel-meta span{
+    border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+    font-size:13px;font-weight:700;color:var(--ink-2);background:var(--surface-2);
+  }
+  .showreel-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .showreel-note{margin:14px 0 0;color:var(--ink-3);font-size:14px}
+
+  /* ---------- Samples gallery ---------- */
+  .samples-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:start}
+  @media (max-width:960px){ .samples-grid{grid-template-columns:1fr} }
+  .sample-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .sample-card.featured{border-color:var(--gold)}
+  .sample-card .showreel-frame{border:0;border-radius:0;border-bottom:1px solid var(--line)}
+  .sample-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .sample-badge{align-self:flex-start;background:rgba(232,179,58,.14);color:var(--gold);border:1px solid rgba(232,179,58,.35);font-size:12px;font-weight:800;letter-spacing:.04em;padding:4px 10px;border-radius:999px;text-transform:uppercase}
+  .sample-card h3{margin:0;font-size:19px;line-height:1.25}
+  .sample-card p{margin:0;color:var(--ink-2);font-size:14.5px;flex:1}
+  .sample-tags{display:flex;flex-wrap:wrap;gap:6px}
+  .sample-tags span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:700;color:var(--ink-2);background:var(--surface-2)}
+  .sample-actions{display:grid;gap:8px;margin-top:6px}
+  .sample-actions .btn{width:100%}
+  .samples-help{text-align:center;margin-top:22px;color:var(--ink-2);font-size:15.5px}
+  .samples-help b{color:var(--gold)}
+
+  /* ---------- Sticky order CTA ---------- */
+  .sticky-order{
+    position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:80;
+    display:flex;align-items:center;gap:14px;max-width:calc(100vw - 24px);
+    background:#1f1b12;border:1px solid var(--gold-deep);border-radius:999px;
+    padding:8px 8px 8px 20px;box-shadow:0 12px 32px rgba(0,0,0,.55);
+  }
+  .sticky-order .sticky-text{font-weight:800;font-size:14.5px;white-space:nowrap;color:var(--ink)}
+  .sticky-order .sticky-text b{color:var(--gold)}
+  .sticky-order .btn{white-space:nowrap;border-radius:999px}
+  @media (max-width:560px){
+    .sticky-order{left:12px;right:12px;transform:none;justify-content:space-between;padding-left:16px}
+    .sticky-order .sticky-text{font-size:13.5px;white-space:normal;line-height:1.3}
+  }
+  body{padding-bottom:76px}
+
+  /* ---------- Languages section ---------- */
+  .lang-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:860px){ .lang-grid{grid-template-columns:1fr} }
+  .lang-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .lang-card.featured{border-color:var(--gold);background:var(--surface-2)}
+  .lang-card .flag{
+    font-family:"Archivo","Noto Sans Sinhala",sans-serif;font-weight:900;font-size:30px;color:var(--gold);line-height:1.1;display:block;margin-bottom:10px;
+  }
+  .lang-card h3{margin:0 0 8px;font-size:19px}
+  .lang-card p{margin:0 0 12px;color:var(--ink-2);font-size:15px}
+  .lang-card ul{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px}
+  .lang-card li{display:flex;gap:9px;color:var(--ink-2);font-size:14.5px;font-weight:600}
+  .lang-card li svg{flex:0 0 auto;margin-top:3px}
+  .lang-card .note{font-weight:800;color:var(--ink);font-size:14.5px}
+  .lang-card .note b{color:var(--gold)}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(720px 340px at 85% -60px, rgba(232,179,58,.14), transparent 60%),
+      linear-gradient(180deg, var(--bg-2), var(--bg));
+    border-bottom:1px solid var(--line);
+    padding:64px 0 56px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}
+  @media (max-width:860px){ .hero-grid{grid-template-columns:1fr} }
+  .hero h1{font-size:clamp(34px,5.4vw,56px);line-height:1.05;font-weight:900;margin:0 0 18px;letter-spacing:-.01em}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p.lede{font-size:19px;color:var(--ink-2);margin:0 0 26px;max-width:34em}
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+  .hero-points{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .hero-points li{display:flex;gap:10px;align-items:flex-start;color:var(--ink-2);font-weight:600}
+  .hero-points svg{flex:0 0 auto;margin-top:4px}
+  .hero-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;
+  }
+  .hero-card h3{margin:0 0 4px;font-size:17px}
+  .hero-card p{margin:0 0 18px;color:var(--ink-3);font-size:14px}
+  .platforms{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .platforms span{
+    border:1px solid var(--line);border-radius:999px;padding:6px 14px;
+    font-size:13px;font-weight:700;color:var(--ink-2);background:var(--surface-2);
+  }
+  .hero-card .stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:18px}
+  .stat b{display:block;font-family:"Archivo",sans-serif;font-size:22px;color:var(--gold);line-height:1.1}
+  .stat span{font-size:12.5px;color:var(--ink-3);font-weight:600}
+
+  /* ---------- Sections ---------- */
+  section.block{padding:64px 0}
+  section.block.alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{max-width:640px;margin-bottom:36px}
+  .sec-head h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin:0 0 10px;line-height:1.15}
+  .sec-head p{margin:0;color:var(--ink-2);font-size:17px}
+
+  /* ---------- Services ---------- */
+  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:900px){ .svc-grid{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:580px){ .svc-grid{grid-template-columns:1fr} }
+  .svc{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;display:flex;flex-direction:column;gap:8px;
+  }
+  .svc .icon{
+    width:46px;height:46px;border-radius:10px;background:rgba(232,179,58,.12);
+    display:flex;align-items:center;justify-content:center;margin-bottom:6px;
+  }
+  .svc h3{margin:0;font-size:18px;font-weight:700}
+  .svc p{margin:0;color:var(--ink-2);font-size:15px;flex:1}
+  .svc .from{font-weight:800;color:var(--ink)}
+  .svc .from b{color:var(--gold);font-family:"Archivo",sans-serif;font-size:19px}
+  .svc .from span{color:var(--ink-3);font-weight:600;font-size:14px}
+
+  /* ---------- Packages ---------- */
+  .pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+  @media (max-width:860px){ .pkg-grid{grid-template-columns:1fr} }
+  .pkg{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;display:flex;flex-direction:column;position:relative;
+    isolation:isolate;--pkg-bg-rgb:26,23,18;
+  }
+  .pkg.popular{border-color:var(--gold);background:var(--surface-2);--pkg-bg-rgb:33,29,22}
+  /* Split layout — solid dark content zone on the left (~60%), themed photo panel on the right (~40%).
+     Inside the panel, the card colour is solid only at the panel's very left edge and fades out fully
+     by ~35% across the panel, so the remaining ~65% shows the photo at full strength; a gentle dark
+     tint sits only at the far right. A faint frosted band softens the blend edge. */
+  .pkg::before{
+    content:"";position:absolute;top:0;right:0;bottom:0;width:40%;z-index:0;pointer-events:none;
+    border-radius:0 var(--radius) var(--radius) 0;
+    background-size:cover;background-repeat:no-repeat;
+    filter:brightness(1.15);
+  }
+  .pkg::after{
+    content:"";position:absolute;top:0;bottom:0;left:58%;width:16%;z-index:1;pointer-events:none;
+    -webkit-backdrop-filter:blur(3px) saturate(1.05);backdrop-filter:blur(3px) saturate(1.05);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 42%,#000 62%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 42%,#000 62%,transparent);
+  }
+  .pkg--starter::before{
+    background-image:linear-gradient(90deg,rgba(var(--pkg-bg-rgb),1) 0%,rgba(var(--pkg-bg-rgb),0) 35%,rgba(0,0,0,0) 82%,rgba(0,0,0,.30) 100%),url("images/pkg-starter.jpg");
+    background-position:0 0,50% 50%;
+  }
+  .pkg--standard::before{
+    background-image:linear-gradient(90deg,rgba(var(--pkg-bg-rgb),1) 0%,rgba(var(--pkg-bg-rgb),0) 35%,rgba(0,0,0,0) 82%,rgba(0,0,0,.30) 100%),url("images/pkg-standard.jpg");
+    background-position:0 0,76% 50%;
+  }
+  .pkg--premium::before{
+    background-image:linear-gradient(90deg,rgba(var(--pkg-bg-rgb),1) 0%,rgba(var(--pkg-bg-rgb),0) 35%,rgba(0,0,0,0) 82%,rgba(0,0,0,.30) 100%),url("images/pkg-premium.jpg");
+    background-position:0 0,60% 50%;
+  }
+  .pkg>*{position:relative;z-index:2}
+  .pkg>h3,.pkg>.price,.pkg>ul,.pkg>.btn{width:60%}
+  .pkg .tag{
+    position:absolute;top:-13px;left:24px;background:var(--gold);color:#171305;
+    font-size:12px;font-weight:800;letter-spacing:.08em;padding:4px 12px;border-radius:999px;
+    z-index:3;
+  }
+  .pkg h3{margin:0 0 6px;font-size:20px}
+  .pkg .price{font-family:"Archivo",sans-serif;font-size:31px;font-weight:900;line-height:1.1}
+  .pkg .price small{font-size:15px;color:var(--ink-3);font-family:"Manrope",sans-serif;font-weight:700}
+  .pkg ul{list-style:none;margin:18px 0 24px;padding:0;display:grid;gap:9px;flex:1}
+  .pkg li{display:flex;gap:9px;color:var(--ink-2);font-size:15px;font-weight:600}
+  .pkg li svg{flex:0 0 auto;margin-top:3px}
+  /* Narrow screens: keep the same side-by-side split, just tighten the card padding */
+  @media (max-width:480px){
+    .pkg{padding:24px 20px}
+    .pkg>h3,.pkg>.price,.pkg>ul,.pkg>.btn{width:63%}
+    .pkg .price{font-size:28px}
+    .pkg .btn{padding-left:16px;padding-right:16px}
+  }
+  .lang-note{
+    margin-top:22px;border:1px dashed var(--gold-deep);border-radius:var(--radius);
+    padding:16px 20px;color:var(--ink-2);font-weight:600;text-align:center;background:rgba(232,179,58,.05);
+  }
+  .lang-note b{color:var(--gold)}
+
+  /* ---------- Add-ons ---------- */
+  .addon-list{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:760px){ .addon-list{grid-template-columns:1fr} }
+  .addon{
+    display:flex;justify-content:space-between;gap:18px;align-items:flex-start;
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;
+  }
+  .addon h3{margin:0 0 4px;font-size:17px}
+  .addon p{margin:0;color:var(--ink-2);font-size:14.5px}
+  .addon .plus{
+    font-family:"Archivo",sans-serif;font-weight:800;color:var(--gold);white-space:nowrap;font-size:17px;
+  }
+
+  /* ---------- Steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media (max-width:760px){ .steps{grid-template-columns:1fr} }
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .step .num{
+    font-family:"Archivo",sans-serif;font-weight:900;font-size:40px;color:var(--gold);line-height:1;
+    display:block;margin-bottom:12px;
+  }
+  .step h3{margin:0 0 8px;font-size:18px}
+  .step p{margin:0;color:var(--ink-2);font-size:15px}
+
+  /* ---------- Order ---------- */
+  .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  @media (max-width:860px){ .order-grid{grid-template-columns:1fr} }
+  fieldset{border:0;margin:0 0 22px;padding:0}
+  legend{font-family:"Archivo",sans-serif;font-weight:700;font-size:16px;margin-bottom:12px;padding:0}
+  .choice{display:block;margin-bottom:10px;position:relative}
+  .choice input{
+    position:absolute;left:16px;top:50%;transform:translateY(-50%);
+    width:20px;height:20px;margin:0;accent-color:var(--gold);z-index:1;cursor:pointer;
+  }
+  .choice .box{
+    display:flex;justify-content:space-between;gap:14px;align-items:center;
+    border:1px solid var(--line);border-radius:10px;padding:14px 16px 14px 48px;min-height:52px;
+    background:var(--surface);cursor:pointer;font-weight:700;
+  }
+  .choice .box small{display:block;font-weight:600;color:var(--ink-3);font-size:13px}
+  .choice .box .amt{color:var(--gold);font-family:"Archivo",sans-serif;font-weight:800;white-space:nowrap}
+  .choice input:checked + .box{border-color:var(--gold);background:rgba(232,179,58,.07)}
+  .choice input:focus-visible + .box{outline:2px solid var(--gold);outline-offset:2px}
+  .addon-choice .box{align-items:flex-start}
+  .order-summary{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    position:sticky;top:96px;
+  }
+  @media (max-width:860px){ .order-summary{position:static} }
+  .order-summary h3{margin:0 0 14px;font-size:18px}
+  .sum-line{display:flex;justify-content:space-between;gap:12px;padding:7px 0;color:var(--ink-2);font-size:15px;border-bottom:1px solid var(--line)}
+  .sum-line span:last-child{font-weight:700;color:var(--ink);white-space:nowrap}
+  .sum-total{display:flex;justify-content:space-between;align-items:baseline;padding:16px 0 4px}
+  .sum-total b{font-family:"Archivo",sans-serif;font-size:30px;color:var(--gold)}
+  .sum-total span{color:var(--ink-3);font-weight:700;font-size:14px}
+  .order-summary .btn{width:100%;margin-top:14px}
+  .pay-note{margin-top:18px;font-size:14.5px;color:var(--ink-2);border-top:1px solid var(--line);padding-top:16px}
+  .pay-note b{color:var(--ink)}
+  .direct-mail{margin-top:12px;font-size:14.5px;color:var(--ink-3)}
+  .direct-mail a{font-weight:700}
+
+  /* ---------- Order form detail fields ---------- */
+  .order-field{margin-bottom:16px}
+  .order-field label{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+  .order-field .req{color:var(--gold)}
+  .order-field .opt{color:var(--ink-3);font-weight:600;font-size:13px}
+  .order-field input,.order-field select,.order-field textarea{
+    width:100%;min-height:48px;padding:12px 14px;border-radius:10px;
+    background:var(--bg);border:1px solid var(--line);color:var(--ink);
+    font-family:"Manrope","Noto Sans Sinhala",sans-serif;font-size:16px;
+  }
+  .order-field textarea{min-height:0;resize:vertical;line-height:1.55}
+  .order-field input:focus,.order-field select:focus,.order-field textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .field-hint{margin:6px 0 0;color:var(--ink-3);font-size:13.5px}
+  .order-error{
+    margin:14px 0 0;padding:13px 16px;border-radius:10px;font-size:14.5px;font-weight:600;
+    border:1px solid #8a3b2e;color:#f0a294;background:rgba(180,60,40,.10);
+  }
+  .order-success{
+    background:var(--surface);border:1px solid var(--gold-deep);border-radius:var(--radius);
+    padding:38px 30px;text-align:center;
+  }
+  .order-success h3{margin:0 0 10px;font-size:26px}
+  .order-success p{margin:0 auto;color:var(--ink-2);font-size:16.5px;max-width:36em}
+  .order-success:focus{outline:2px solid var(--gold);outline-offset:2px}
+  #orderSubmitBtn[disabled]{cursor:wait}
+
+  /* ---------- Policies ---------- */
+  .policy{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:30px;margin-bottom:16px}
+  .policy h3{margin:0 0 14px;font-size:21px}
+  .policy ul{margin:0;padding-left:20px;color:var(--ink-2);display:grid;gap:8px;font-size:15.5px}
+  .policy p{color:var(--ink-2);margin:0 0 10px;font-size:15.5px}
+  .policy p:last-child{margin-bottom:0}
+
+  /* ---------- Client Portal ---------- */
+  .portal-card{
+    background:var(--surface);border:1px solid var(--gold-deep);border-radius:var(--radius);
+    padding:30px;max-width:680px;
+  }
+  .portal-card h3{margin:0 0 6px;font-size:20px}
+  .portal-card .sub{margin:0 0 20px;color:var(--ink-2);font-size:15px}
+  .portal-field{margin-bottom:14px}
+  .portal-field label{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+  .portal-field input,.portal-field select{
+    width:100%;min-height:48px;padding:12px 14px;border-radius:10px;
+    background:var(--bg);border:1px solid var(--line);color:var(--ink);
+    font-family:"Manrope","Noto Sans Sinhala",sans-serif;font-size:16px;
+  }
+  .portal-field input:focus,.portal-field select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+  .portal-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .portal-msg{
+    display:none;margin-top:16px;padding:13px 16px;border-radius:10px;font-size:15px;font-weight:600;
+    border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);
+  }
+  .portal-msg.show{display:block}
+  .portal-msg.ok{border-color:var(--gold-deep);color:var(--gold-2);background:rgba(232,179,58,.08)}
+  .portal-msg.err{border-color:#8a3b2e;color:#f0a294;background:rgba(180,60,40,.10)}
+  .portal-switch{margin:18px 0 0;color:var(--ink-2);font-size:15px}
+  .portal-switch-link{background:none;border:0;padding:0 2px;cursor:pointer;color:var(--gold);font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+  .portal-switch-link:hover{color:var(--gold-2)}
+  .portal-switch-link:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  nav.main a.active{color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+  [data-view][hidden]{display:none !important}
+  .portal-userbar{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+  .portal-user{font-size:15.5px;color:var(--ink-2)}
+  .portal-user b{color:var(--ink);word-break:break-all}
+  .video-list{display:grid;gap:12px;margin-top:16px}
+  .video-row{
+    display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:16px 18px;
+  }
+  .video-row .v-info{min-width:0;flex:1 1 220px}
+  .video-row .v-title{font-weight:800;font-size:16.5px;margin:0 0 2px;word-break:break-word}
+  .video-row .v-note{margin:4px 0 0;color:var(--ink-2);font-size:14.5px;word-break:break-word}
+  .status-pill{
+    display:inline-block;font-size:12.5px;font-weight:800;letter-spacing:.03em;
+    padding:3px 11px;border-radius:999px;border:1px solid var(--line);color:var(--ink-2);
+    background:var(--bg);text-transform:uppercase;
+  }
+  .status-pill.delivered{border-color:var(--gold-deep);color:var(--gold-2);background:rgba(232,179,58,.10)}
+  .portal-empty{
+    margin-top:16px;padding:22px;border:1px dashed var(--line);border-radius:10px;
+    color:var(--ink-2);font-size:15.5px;text-align:center;background:var(--surface-2);
+  }
+  .portal-loading{margin-top:16px;color:var(--ink-3);font-size:15px;font-weight:600}
+  .portal-welcome{margin:0 0 10px;font-size:23px;line-height:1.25}
+  .portal-welcome b{color:var(--gold-2)}
+  .portal-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 6px}
+  .portal-tab{
+    border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);
+    font-family:"Manrope","Noto Sans Sinhala",sans-serif;font-weight:800;font-size:15px;
+    padding:10px 18px;min-height:44px;border-radius:999px;cursor:pointer;
+  }
+  .portal-tab:hover{border-color:var(--gold-deep);color:var(--ink)}
+  .portal-tab.active{background:var(--gold);color:#171305;border-color:var(--gold)}
+  .portal-tab:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .v-amount{font-family:"Archivo",sans-serif;font-weight:800;color:var(--gold);font-size:17px;white-space:nowrap}
+  .v-meta{color:var(--ink-3);font-size:13.5px;font-weight:600;margin-left:8px}
+
+  /* ---------- Order progress stepper (My Orders) ---------- */
+  .order-stepper{flex:0 0 100%;width:100%;margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+  .stepper{position:relative}
+  .stepper-rail{position:absolute;top:14px;left:10%;right:10%;height:3px;background:var(--line);border-radius:999px;overflow:hidden}
+  .stepper-fill{height:100%;background:var(--gold);border-radius:999px}
+  .stepper-steps{display:flex;position:relative}
+  .stepper-step{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+  .stepper-dot{
+    width:28px;height:28px;border-radius:50%;flex:0 0 auto;z-index:1;
+    display:flex;align-items:center;justify-content:center;
+    font-family:"Archivo",sans-serif;font-size:13px;font-weight:800;line-height:1;
+    border:2px solid var(--line);background:var(--surface-2);color:var(--ink-3);
+  }
+  .stepper-step.is-done .stepper-dot{background:var(--gold);border-color:var(--gold);color:#171305}
+  .stepper-step.is-current .stepper-dot{
+    background:var(--gold);border-color:var(--gold-2);color:#171305;
+    width:32px;height:32px;margin-top:-2px;font-size:14px;
+    box-shadow:0 0 0 4px rgba(232,179,58,.22);
+  }
+  .stepper-step.is-todo .stepper-dot{background:var(--surface);border-color:var(--line);color:var(--ink-3)}
+  .stepper-label{font-size:11.5px;font-weight:700;line-height:1.3;color:var(--ink-3);padding:0 2px;word-break:break-word}
+  .stepper-step.is-done .stepper-label{color:var(--ink-2)}
+  .stepper-step.is-current .stepper-label{color:var(--gold-2);font-weight:800}
+  .stepper-step.is-todo .stepper-label{color:var(--ink-3)}
+  @media (max-width:480px){
+    .stepper-label{font-size:10.5px}
+    .stepper-dot{width:24px;height:24px;font-size:12px}
+    .stepper-step.is-current .stepper-dot{width:28px;height:28px}
+    .stepper-rail{top:12px}
+  }
+
+
+
+  .lang-subhead{font-weight:800;font-size:14.5px;margin:0 0 10px;color:var(--ink)}
+
+
+  .music-note{
+    margin:22px 0 0;border:1px dashed var(--gold-deep);border-radius:var(--radius);
+    padding:15px 20px;color:var(--ink-2);font-weight:600;font-size:15px;
+    background:rgba(232,179,58,.05);
+  }
+  .music-note b{color:var(--gold)}
+  .music-note.in-form{margin:0 0 22px}
+  .copyright-note{
+    margin:14px 0 0;border:1px solid var(--gold-deep);border-radius:var(--radius);
+    padding:15px 20px;color:var(--ink);font-weight:700;font-size:15.5px;
+    text-align:center;background:rgba(232,179,58,.08);
+  }
+  .copyright-note b{color:var(--gold)}
+
+  /* ---------- Compact home strips ---------- */
+  .lang-line{
+    margin:0;text-align:center;font-weight:700;font-size:16.5px;color:var(--ink-2);
+    border:1px dashed var(--gold-deep);border-radius:var(--radius);
+    padding:14px 18px;background:rgba(232,179,58,.05);
+  }
+  .svc-strip{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin-bottom:22px}
+  .svc-strip h3{margin:0 0 10px;font-size:16px}
+  .svc-strip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 32px}
+  @media (max-width:640px){ .svc-strip ul{grid-template-columns:1fr} }
+  .svc-strip li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--line);color:var(--ink-2);font-weight:600;font-size:15px}
+  .svc-strip li:last-child{border-bottom:0}
+  .svc-strip li b{color:var(--gold);white-space:nowrap;font-family:"Archivo",sans-serif;font-size:14.5px}
+  .steps-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:center}
+  .step-item{
+    display:inline-flex;align-items:center;gap:10px;background:var(--surface);
+    border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700;font-size:15.5px;
+  }
+  .step-item b{
+    font-family:"Archivo",sans-serif;font-weight:900;color:#171305;background:var(--gold);
+    width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 auto;
+  }
+  .step-arrow{color:var(--gold);font-weight:900}
+  @media (max-width:560px){ .step-arrow{display:none} .step-item{width:100%;justify-content:flex-start} }
+  .effort-strip{
+    border:1px solid var(--gold);border-radius:var(--radius);
+    background:rgba(232,179,58,.13);
+    box-shadow:0 0 0 1px rgba(232,179,58,.08),0 10px 28px rgba(0,0,0,.28);
+    padding:22px 26px;text-align:center;
+  }
+  .effort-strip p{margin:0;font-size:18.5px;line-height:1.55;font-weight:700;color:var(--ink)}
+  .effort-strip p b{color:var(--gold-2)}
+  @media (max-width:640px){ .effort-strip{padding:18px 18px} .effort-strip p{font-size:17px} }
+  .final-cta{text-align:center}
+  .final-cta-in{max-width:640px}
+  .final-cta h2{font-size:clamp(24px,3.4vw,32px);font-weight:800;margin:0 0 10px;line-height:1.15}
+  .final-cta p{margin:0 0 22px;color:var(--ink-2);font-size:16.5px}
+
+  /* ---------- Footer ---------- */
+  footer.site{border-top:1px solid var(--line);background:var(--bg-2);padding:44px 0 36px}
+  .foot-grid{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+  .foot-grid nav{display:flex;flex-direction:column;gap:4px}
+  .foot-grid nav a{color:var(--ink-2);text-decoration:none;font-weight:600;padding:6px 0;min-height:36px;display:inline-flex;align-items:center}
+  .foot-grid nav a:hover{color:var(--gold)}
+  footer .fine{margin-top:28px;color:var(--ink-3);font-size:13.5px;border-top:1px solid var(--line);padding-top:18px}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap header-in">
+    <a class="wordmark" href="?page=home" data-nav-view="home">IDIOTIFY LAB<span>.</span><small>FACELESS AI VIDEO STUDIO</small></a>
+    <nav class="main" aria-label="Main">
+      <a href="?page=home" data-nav-view="home" class="nav-view-link"><span class="t-en">Home</span><span class="t-si">මුල් පිටුව</span></a>
+      <a href="#showreel"><span class="t-en">Showreel</span><span class="t-si">Showreel එක</span></a>
+      <a href="#samples"><span class="t-en">Samples</span><span class="t-si">Samples (උදාහරණ)</span></a>
+      <a href="#languages"><span class="t-en">Languages</span><span class="t-si">භාෂා</span></a>
+      <a href="#services"><span class="t-en">Services</span><span class="t-si">සේවා</span></a>
+      <a href="#prices"><span class="t-en">Prices</span><span class="t-si">මිල ගණන්</span></a>
+      <a href="#addons"><span class="t-en">Add-ons</span><span class="t-si">අමතර දේවල්</span></a>
+      <a href="#how"><span class="t-en">How It Works</span><span class="t-si">වැඩ කරන විදිය</span></a>
+      <a href="?page=policies" data-nav-view="policies" class="nav-view-link"><span class="t-en">Policies</span><span class="t-si">නීති රීති</span></a>
+      <a href="?page=order" data-nav-view="order" class="nav-view-link"><span class="t-en">Order</span><span class="t-si">ඕඩර් කරන්න</span></a>
+      <a href="?page=portal" data-nav-view="portal" class="nav-view-link"><span class="t-en">Client Login</span><span class="t-si">සේවාදායක පිවිසුම</span></a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-toggle" role="group" aria-label="Language / භාෂාව">
+        <button type="button" id="langEn" class="active" aria-pressed="true">EN</button>
+        <button type="button" id="langSi" aria-pressed="false">සිංහල</button>
+      </div>
+      <a class="btn small" href="?page=order" data-nav-view="order"><span class="t-en">Order a Video</span><span class="t-si">වීඩියෝවක් ඕඩර් කරන්න</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" data-view="home">
+    <div class="wrap hero-grid">
+      <div>
+        <h1><span class="t-en">Scroll-stopping <em>faceless AI videos</em>, made for your channel.</span><span class="t-si">ඔයාගේ චැනල් එකටම හදන, <em>නැවතිලා බලන්න හිතෙන</em> faceless AI වීඩියෝ.</span></h1>
+        <p class="lede"><span class="t-en">Idiotify Lab creates complete AI videos for you, exactly the way you want — in both <strong>English and Sinhala</strong>. No camera. No filming. No editing headaches. No Sinhala AI voice problems. All you have to do is upload the video we deliver.</span><span class="t-si">Idiotify Lab එකෙන් ඔයාට අවශ්‍ය විදියට <strong>English සහ සිංහල</strong> භාෂා දෙකෙන්ම full complete AI වීඩියෝ හදනවා — කැමරාවක් නෑ, රූගත කිරීමක් නෑ, edit කරන හිසරදයකුත් නෑ, සිංහල AI voice ප්‍රශ්නත් නෑ. ඔයාට තියෙන්නේ අපි දෙන video එක upload කරගන්න විතරයි.</span></p>
+        <div class="hero-cta">
+          <a class="btn" href="?page=order" data-nav-view="order"><span class="t-en">Start an Order</span><span class="t-si">ඕඩර් එක පටන් ගන්න</span></a>
+          <a class="btn ghost" href="#prices"><span class="t-en">See Prices</span><span class="t-si">මිල ගණන් බලන්න</span></a>
+        </div>
+        <ul class="hero-points">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">Delivered in 1 day on the Starter package</span><span class="t-si">Starter package එක දවසින් ලැබෙනවා</span></span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">You tell us exactly how you want your video made — or give us a topic and we create the script, get your approval, and then build it</span><span class="t-si">ඔයාට වීඩියෝ එක හැදෙන්න ඕනේ කොහොමද කියලා ඔයා අපිට කියනවා — නැත්නම් ඔයා දෙන මාතෘකාවට අපි script එක නිර්මාණය කරලා, ඔයාගේ approval එක අරන් හදනවා</span></span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">Click-ready thumbnail included with every video</span><span class="t-si">හැම වීඩියෝ එකක් එක්කම click කරන්න හිතෙන thumbnail එකක් ඇතුළත්</span></span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">English, Sinhala — or the same video in both languages</span><span class="t-si">English, සිංහල — නැත්තන් එකම වීඩියෝ එක භාෂා දෙකෙන්ම</span></span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">Video quality from 1K up to 4K</span><span class="t-si">Video quality එක 1K ඉඳන් 4K වෙනකම්</span></span></li>
+        </ul>
+      </div>
+      <div class="hero-card">
+        <h3><span class="t-en">Made for the platforms you post on</span><span class="t-si">ඔයා post කරන platform වලටම හදනවා</span></h3>
+        <p><span class="t-en">Vertical shorts and widescreen videos, formatted for each platform.</span><span class="t-si">හැම platform එකකටම ගැලපෙන විදියට vertical shorts සහ widescreen වීඩියෝ.</span></p>
+        <div class="platforms">
+          <span>YouTube</span><span>TikTok</span><span>Facebook</span><span>Instagram</span>
+        </div>
+        <div class="stat-row">
+          <div class="stat"><b><span class="t-en">1 day</span><span class="t-si">දවස 1</span></b><span><span class="t-en">Starter delivery</span><span class="t-si">Starter delivery එක</span></span></div>
+          <div class="stat"><b>2</b><span><span class="t-en">Languages — EN &amp; සිංහල</span><span class="t-si">භාෂා 2ක් — EN &amp; සිංහල</span></span></div>
+          <div class="stat"><b>Rs. 2,000</b><span><span class="t-en">Videos from ≈ $6</span><span class="t-si">වීඩියෝ ≈ $6 සිට</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHOWREEL -->
+  <section class="block" id="showreel" style="padding-top:56px;padding-bottom:56px" data-view="home">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="t-en">Watch the Showreel</span><span class="t-si">Showreel එක බලන්න</span></h2>
+        <p><span class="t-en">See the quality before you order. This 70-second Faceless Video Showreel packs in 10 clips — the styles, visuals and pacing we deliver on real client orders.</span><span class="t-si">ඕඩර් කරන්න කලින් quality එක බලන්න. තත්පර 70ක මේ Faceless Video Showreel එකේ clips 10ක් තියෙනවා — ඇත්ත client orders වලට අපි delivery කරන styles, visuals සහ pacing එකමයි.</span></p>
+      </div>
+      <div class="showreel-frame r43">
+        <video controls autoplay muted loop preload="metadata" playsinline src="videos/showreel.mp4" title="Idiotify Lab — Faceless Video Showreel"></video>
+      </div>
+      <div class="showreel-meta">
+        <span><span class="t-en">70 seconds</span><span class="t-si">තත්පර 70</span></span>
+        <span><span class="t-en">10 clips</span><span class="t-si">Clips 10ක්</span></span>
+        <span><span class="t-en">Faceless AI videos</span><span class="t-si">Faceless AI වීඩියෝ</span></span>
+        <span>English &amp; <span class="t-en">Sinhala styles</span><span class="t-si">සිංහල styles</span></span>
+      </div>
+      <div class="showreel-actions">
+        <a class="btn ghost" href="?page=order" data-nav-view="order" data-sample-order data-pkg="starter" data-lang="English"><span class="t-en">Order a Video Like This</span><span class="t-si">මේ වගේ වීඩියෝ එකක් ඕඩර් කරන්න</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLES -->
+  <section class="block alt" id="samples" style="padding-top:56px;padding-bottom:56px" data-view="home">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="t-en">Samples — watch real examples, then order</span><span class="t-si">Samples — ඇත්ත උදාහරණ බලලා, ඕඩර් කරන්න</span></h2>
+        <p><span class="t-en">Tap play on any sample below. Like the style? Press the gold order button under it — the order form fills in that style for you automatically. The showreel above is our English faceless sample.</span><span class="t-si">පහළ තියෙන ඕනෑම sample එකක් play කරලා බලන්න. Style එකට කැමතිද? ඒක යට තියෙන රන් පාට order button එක ඔබන්න — order form එක ඒ style එකට auto fill වෙනවා. උඩ showreel එක තමයි අපේ English faceless sample එක.</span></p>
+      </div>
+      <div class="samples-grid">
+
+        <article class="sample-card featured">
+          <div class="showreel-frame r916">
+            <video controls muted preload="metadata" playsinline data-sample-autoplay src="videos/sinhala.mp4" title="Sinhala Voice and Subtitles Sample — Ear-Ant"></video>
+          </div>
+          <div class="sample-body">
+            <span class="sample-badge"><span class="t-en">Sinhala Voice + Subtitles</span><span class="t-si">සිංහල කටහඬ + Subtitles</span></span>
+            <h3><span class="t-en">Sinhala Voice + Subtitles Sample</span><span class="t-si">සිංහල කටහඬ + Subtitles උදාහරණය</span></h3>
+            <p><span class="t-en">A Sinhala-narrated video with burned-in karaoke-style subtitles — hear the Sinhala AI voice and see exactly how the word-by-word subtitles look in a finished video.</span><span class="t-si">වීඩියෝ එකටම burn කරපු karaoke විදියේ subtitles එක්ක සිංහලෙන් කියන වීඩියෝ එකක් — සිංහල AI කටහඬ අහන්නත්, වචනයෙන් වචනයට යන subtitles ඉවර කරපු වීඩියෝ එකක පේන විදිය බලන්නත් පුළුවන්.</span></p>
+            <div class="sample-tags">
+              <span><span class="t-en">Sinhala voice</span><span class="t-si">සිංහල කටහඬ</span></span>
+              <span><span class="t-en">Subtitles included</span><span class="t-si">Subtitles ඇතුළත්</span></span>
+              <span>Ear-Ant</span>
+            </div>
+            <div class="sample-actions">
+              <a class="btn" href="?page=order" data-nav-view="order" data-sample-order data-pkg="starter" data-lang="Sinhala" data-addons="subs"><span class="t-en">Order This Style — Sinhala + Subtitles</span><span class="t-si">මේ Style එක ඕඩර් කරන්න — සිංහල + Subtitles</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sample-card">
+          <div class="showreel-frame r43">
+            <video controls muted preload="metadata" playsinline data-sample-autoplay src="videos/cartoon.mp4" title="2D Cartoon Story Sample"></video>
+          </div>
+          <div class="sample-body">
+            <span class="sample-badge"><span class="t-en">2D Cartoon Story</span><span class="t-si">2D Cartoon කතාව</span></span>
+            <h3><span class="t-en">2D Cartoon Story Sample</span><span class="t-si">2D Cartoon කතා උදාහරණය</span></h3>
+            <p><span class="t-en">A flat 2D storybook-style cartoon story with warm narration — cosy tales and moral stories made for family and kids' audiences.</span><span class="t-si">උණුසුම් කථනයක් එක්ක flat 2D storybook විදියේ cartoon කතාවක් — පවුලේ අයට සහ ළමයින්ට හදන cosy කතා සහ ආදර්ශ කතා.</span></p>
+            <div class="sample-tags">
+              <span><span class="t-en">2D cartoon</span><span class="t-si">2D cartoon</span></span>
+              <span><span class="t-en">Story video</span><span class="t-si">කතා වීඩියෝ</span></span>
+              <span><span class="t-en">Family / kids</span><span class="t-si">පවුලේ / ළමයින්ට</span></span>
+            </div>
+            <div class="sample-actions">
+              <a class="btn" href="?page=order" data-nav-view="order" data-sample-order data-pkg="premium" data-lang="English"><span class="t-en">Order a Cartoon Story Like This</span><span class="t-si">මේ වගේ Cartoon කතාවක් ඕඩර් කරන්න</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="sample-card">
+          <div class="showreel-frame r916">
+            <video controls muted preload="metadata" playsinline data-sample-autoplay src="videos/lumara.mp4" title="Product Ad Sample — LUMARA Perfume"></video>
+          </div>
+          <div class="sample-body">
+            <span class="sample-badge"><span class="t-en">Product Ad</span><span class="t-si">Product Ad එක</span></span>
+            <h3><span class="t-en">Product Ad Sample — LUMARA Perfume</span><span class="t-si">Product Ad උදාහරණය — LUMARA Perfume</span></h3>
+            <p><span class="t-en">A short UGC-style product ad for LUMARA perfume — see how your own product could look in a ready-to-post ad video that is written to sell.</span><span class="t-si">LUMARA perfume එකට හදපු කෙටි UGC විදියේ product ad එකක් — විකුණන්නම ලියපු, post කරන්න ලෑස්ති ad වීඩියෝ එකක ඔයාගේම product එක පේන විදිය බලන්න.</span></p>
+            <div class="sample-tags">
+              <span><span class="t-en">Product ad</span><span class="t-si">Product ad</span></span>
+              <span>UGC-style</span>
+              <span>LUMARA</span>
+            </div>
+            <div class="sample-actions">
+              <a class="btn" href="?page=order" data-nav-view="order" data-sample-order data-pkg="standard" data-lang="English"><span class="t-en">Order a Product Ad Like This</span><span class="t-si">මේ වගේ Product Ad එකක් ඕඩර් කරන්න</span></a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="samples-help"><span class="t-en">Not sure which style fits your idea? <b>Watch all three</b>, then tap any gold button — you can change the package in the order form before sending.</span><span class="t-si">ඔයාගේ අදහසට ගැලපෙන style එක මොකක්ද කියලා sure නැද්ද? <b>තුනම බලන්න</b>, ඊට පස්සේ ඕනෑම රන් පාට button එකක් ඔබන්න — එවන්න කලින් order form එකේ package එක වෙනස් කරන්න පුළුවන්.</span></p>
+    </div>
+  </section>
+
+  <!-- LANGUAGES -->
+  <section class="block" id="languages" style="padding-top:20px;padding-bottom:20px" data-view="home">
+    <div class="wrap">
+      <p class="lang-line"><span class="t-en">English, Sinhala — or both languages in one video (+50%)</span><span class="t-si">English, සිංහල — නැත්තන් භාෂා දෙකම එකම වීඩියෝ එකේ (+50%)</span></p>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="block alt" id="prices" data-view="home">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="t-en">Video packages</span><span class="t-si">වීඩියෝ packages</span></h2>
+        <p><span class="t-en">Simple flat prices in Sri Lankan Rupees. Every package includes thumbnails and a script you approve before we build.</span><span class="t-si">රුපියල් වලින් සරල, ස්ථිර මිල ගණන්. හැම package එකකම thumbnails සහ ඔයා approve කරන script එක ඇතුළත්.</span></p>
+      </div>
+      <div class="svc-strip" id="services">
+        <h3><span class="t-en">What we make</span><span class="t-si">අපි හදන දේවල්</span></h3>
+        <ul>
+          <li><span><span class="t-en">Faceless Shorts</span><span class="t-si">Faceless කෙටි වීඩියෝ</span></span><b><span class="t-en">from</span><span class="t-si">සිට</span> Rs. 2,000</b></li>
+          <li><span><span class="t-en">UGC Product Ads</span><span class="t-si">UGC Product Ads</span></span><b><span class="t-en">from</span><span class="t-si">සිට</span> Rs. 4,000</b></li>
+          <li><span><span class="t-en">Explainers</span><span class="t-si">Explainer වීඩියෝ</span></span><b><span class="t-en">from</span><span class="t-si">සිට</span> Rs. 8,000</b></li>
+          <li><span><span class="t-en">Cartoon Stories</span><span class="t-si">Cartoon කතා</span></span><b><span class="t-en">from</span><span class="t-si">සිට</span> Rs. 6,000</b></li>
+          <li><span><span class="t-en">Shorts Editing</span><span class="t-si">Shorts Edit කිරීම</span></span><b><span class="t-en">from</span><span class="t-si">සිට</span> Rs. 1,000</b></li>
+          <li><span><span class="t-en">Voiceover &amp; Audio</span><span class="t-si">Voiceover සහ Audio</span></span><b><span class="t-en">from</span><span class="t-si">සිට</span> Rs. 1,000</b></li>
+        </ul>
+      </div>
+      <div class="pkg-grid">
+        <article class="pkg pkg--starter">
+          <h3>Starter</h3>
+          <div class="price">Rs. 2,000 <small>≈ $6</small></div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">1 video, up to 2 minutes</span><span class="t-si">වීඩියෝ 1ක්, විනාඩි 2ක් වෙනකම්</span></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">Thumbnail included</span><span class="t-si">Thumbnail එක ඇතුළත්</span></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">Single AI voice</span><span class="t-si">එක AI කටහඬක්</span></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">Delivery in 1 day</span><span class="t-si">දවසින් delivery</span></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">1 revision</span><span class="t-si">Revision 1ක්</span></span></li>
+          </ul>
+          <a class="btn ghost" href="?page=order" data-nav-view="order" data-pick="starter"><span class="t-en">Choose Starter</span><span class="t-si">Starter එක තෝරන්න</span></a>
+        </article>
+        <article class="pkg popular pkg--standard">
+          <span class="tag"><span class="t-en">MOST POPULAR</span><span class="t-si">වැඩියෙන්ම තෝරන එක</span></span>
+          <h3>Standard</h3>
+          <div class="price">Rs. 4,000 <small>≈ $13</small></div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">2 videos, up to 2 minutes each</span><span class="t-si">වීඩියෝ 2ක්, එකක් විනාඩි 2ක් වෙනකම්</span></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">Thumbnails included</span><span class="t-si">Thumbnails ඇතුළත්</span></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">Single AI voice</span><span class="t-si">එක AI කටහඬක්</span></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">Delivery in 2 days</span><span class="t-si">දවස් 2න් delivery</span></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">2 revisions</span><span class="t-si">Revisions 2ක්</span></span></li>
+          </ul>
+          <a class="btn" href="?page=order" data-nav-view="order" data-pick="standard"><span class="t-en">Choose Standard</span><span class="t-si">Standard එක තෝරන්න</span></a>
+        </article>
+        <article class="pkg pkg--premium">
+          <h3>Premium</h3>
+          <div class="price">Rs. 8,000 <small>≈ $25</small></div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">4 videos, up to 2 minutes each</span><span class="t-si">වීඩියෝ 4ක්, එකක් විනාඩි 2ක් වෙනකම්</span></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">Thumbnails included</span><span class="t-si">Thumbnails ඇතුළත්</span></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">Single AI voice</span><span class="t-si">එක AI කටහඬක්</span></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">Delivery in 4 days</span><span class="t-si">දවස් 4න් delivery</span></span></li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" stroke="#e8b33a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><span class="t-en">3 revisions</span><span class="t-si">Revisions 3ක්</span></span></li>
+          </ul>
+          <a class="btn ghost" href="?page=order" data-nav-view="order" data-pick="premium"><span class="t-en">Choose Premium</span><span class="t-si">Premium එක තෝරන්න</span></a>
+        </article>
+      </div>
+      <p class="music-note"><span class="t-en">Prices cover each video up to 2 minutes. Longer videos: + Rs. 1,000 per extra minute, per video.</span><span class="t-si">මිල ගණන් වීඩියෝ එකකට විනාඩි 2ක් වෙනකම්. ඊට දිග වීඩියෝ වලට: වැඩිපුර විනාඩියකට + රුපියල් 1,000, වීඩියෝ එකකට.</span></p>
+      <p class="music-note"><span class="t-en">Please note: delivered videos come without background music. Add music from the platform's own library (Facebook, YouTube or TikTok) when you post — this keeps your video safe from copyright claims.</span><span class="t-si">සටහන: delivery කරන වීඩියෝ වල background music නැත. ඔයා post කරද්දී platform එකේම library එකෙන් (Facebook, YouTube, TikTok) music එකක් දාන්න — එතකොට copyright ප්‍රශ්න එන්නේ නෑ.</span></p>
+      <p class="copyright-note"><span class="t-en">Every video is <b>100% original</b> — no copyrighted material, no copyright claims, no strikes.</span><span class="t-si">හැම වීඩියෝ එකක්ම <b>100% original</b> — copyright ප්‍රශ්න, claim, strike කිසිම එකක් නෑ.</span></p>
+    </div>
+  </section>
+
+  <!-- ADD-ONS -->
+  <section class="block" id="addons" data-view="home">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="t-en">Add-ons</span><span class="t-si">අමතර දේවල් (Add-ons)</span></h2>
+      </div>
+      <div class="addon-list">
+        <div class="addon">
+          <div>
+            <h3><span class="t-en">Dual Voice</span><span class="t-si">කටහඬ දෙකක් (Dual Voice)</span></h3>
+          </div>
+          <span class="plus">+ Rs. 700</span>
+        </div>
+        <div class="addon">
+          <div>
+            <h3><span class="t-en">Research + Script by Us</span><span class="t-si">Research + Script එක අපෙන්</span></h3>
+          </div>
+          <span class="plus">+ Rs. 1,000</span>
+        </div>
+        <div class="addon">
+          <div>
+            <h3><span class="t-en">Subtitles</span><span class="t-si">Subtitles (උපසිරැසි)</span></h3>
+          </div>
+          <span class="plus">+ Rs. 300</span>
+        </div>
+        <div class="addon">
+          <div>
+            <h3><span class="t-en">Both Languages</span><span class="t-si">භාෂා දෙකම (Both Languages)</span></h3>
+          </div>
+          <span class="plus"><span class="t-en">+ 50% of package</span><span class="t-si">package එකෙන් + 50%</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="block alt" id="how" style="padding-top:36px;padding-bottom:36px" data-view="home">
+    <div class="wrap">
+      <div class="steps-row" role="list" aria-label="How it works">
+        <span class="step-item" role="listitem"><b>1</b><span><span class="t-en">Send your topic</span><span class="t-si">මාතෘකාව එවන්න</span></span></span>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <span class="step-item" role="listitem"><b>2</b><span><span class="t-en">Approve the script</span><span class="t-si">Script එක approve කරන්න</span></span></span>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <span class="step-item" role="listitem"><b>3</b><span><span class="t-en">Get your video</span><span class="t-si">වීඩියෝ එක ගන්න</span></span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WE DO EVERYTHING STRIP -->
+  <section class="block" style="padding-top:0;padding-bottom:36px;background:var(--bg-2);border-bottom:1px solid var(--line)" data-view="home" aria-label="We do everything for you">
+    <div class="wrap">
+      <div class="effort-strip">
+        <p><span class="t-en">We do everything for you — script, visuals, voiceover and editing. All you have to do is upload the finished video to your channel and earn. No effort, no hassle.</span><span class="t-si">අපි සේරම කරනවා — script එක, visuals, කටහඬ, edit එක ඔක්කොම. ඔයාට තියෙන්නේ ලෑස්ති වීඩියෝ එක ඔයාගේ channel එකට upload කරලා මුදල් උපයන්න විතරයි. කිසිම මහන්සියක් නෑ, කරදරයක් නෑ.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL ORDER CTA -->
+  <section class="block final-cta" data-view="home">
+    <div class="wrap final-cta-in">
+      <h2><span class="t-en">Ready to order your video?</span><span class="t-si">ඔයාගේ වීඩියෝ එක ඕඩර් කරන්න ලෑස්තිද?</span></h2>
+      <p><span class="t-en">Videos from Rs. 2,000 — you approve the script first, delivered in as little as 1 day.</span><span class="t-si">වීඩියෝ Rs. 2,000 සිට — මුලින්ම script එක ඔයා approve කරනවා, දවසක් වගේ කෙටි කාලයකින් delivery.</span></p>
+      <a class="btn" href="?page=order" data-nav-view="order"><span class="t-en">Order a Video</span><span class="t-si">වීඩියෝවක් ඕඩර් කරන්න</span></a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block alt" id="contact" data-view="home">
+    <div class="wrap" style="max-width:640px">
+      <div class="sec-head">
+        <h2><span class="t-en">Contact Us</span><span class="t-si">අපිට ලියන්න</span></h2>
+        <p><span class="t-en">Questions about an order or a video idea? Send us a message here — we reply to your email.</span><span class="t-si">ඕඩර් එකක් ගැන හරි වීඩියෝ idea එකක් ගැන හරි ප්‍රශ්නයක් තියෙනවද? මෙතනින් message එකක් එවන්න — අපි ඔයාගේ email එකට උත්තර දෙනවා.</span></p>
+      </div>
+      <form id="contactForm">
+        <div class="order-field">
+          <label for="contactName"><span class="t-en">Your name</span><span class="t-si">ඔයාගේ නම</span> <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="contactName" autocomplete="name" required />
+        </div>
+        <div class="order-field">
+          <label for="contactEmail"><span class="t-en">Your email</span><span class="t-si">ඔයාගේ email එක</span> <span class="req" aria-hidden="true">*</span></label>
+          <input type="email" id="contactEmail" autocomplete="email" required />
+        </div>
+        <div class="order-field">
+          <label for="contactMsg"><span class="t-en">Message</span><span class="t-si">Message එක</span> <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="contactMsg" rows="5" required></textarea>
+        </div>
+        <button class="btn" type="submit" id="contactSubmit"><span class="t-en">Send Message</span><span class="t-si">Message එක එවන්න</span></button>
+        <p class="order-success" id="contactSuccess" hidden role="status"><span class="t-en">✓ Message sent — we will reply to your email soon.</span><span class="t-si">✓ Message එක ලැබුණා — අපි ඔයාගේ email එකට ඉක්මනින් උත්තර දෙනවා.</span></p>
+        <p class="order-error" id="contactError" hidden role="alert"><span class="t-en">Sorry — the message could not be sent. Please try again.</span><span class="t-si">සමාවෙන්න — message එක එවන්න බැරි වුණා. ආයෙත් උත්සාහ කරන්න.</span></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ORDER -->
+  <section class="block" id="order" data-view="order" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="t-en">Place your order</span><span class="t-si">ඔයාගේ ඕඩර් එක දාන්න</span></h2>
+        <p><span class="t-en">Pick a package and any add-ons, fill in your details, then send the order. We reply by email within 24 hours with the script plan and payment details — nothing is charged until you approve.</span><span class="t-si">Package එකක් සහ ඕන add-ons තෝරලා, ඔයාගේ විස්තර පුරවලා, ඕඩර් එක එවන්න. පැය 24ක් ඇතුළත අපි script plan එක සහ ගෙවන විස්තර එක්ක email එකෙන් reply කරනවා — ඔයා approve කරනකම් කිසිම ගාණක් අය කරන්නේ නෑ.</span></p>
+      </div>
+      <div id="orderArea">
+            <p class="music-note in-form"><span class="t-en">Please note: delivered videos come without background music. Add music from the platform's own library (Facebook, YouTube or TikTok) when you post — this keeps your video safe from copyright claims.</span><span class="t-si">සටහන: delivery කරන වීඩියෝ වල background music නැත. ඔයා post කරද්දී platform එකේම library එකෙන් (Facebook, YouTube, TikTok) music එකක් දාන්න — එතකොට copyright ප්‍රශ්න එන්නේ නෑ.</span></p>
+      <form id="orderForm" name="video-order" method="POST">
+        <input type="hidden" name="package-selected" id="hiddenPackage" value="" />
+        <input type="hidden" name="addons-selected" id="hiddenAddons" value="" />
+        <input type="hidden" name="order-total" id="hiddenTotal" value="" />
+      <div class="order-grid">
+        <div class="order-fields">
+          <fieldset>
+            <legend><span class="t-en">1 · Choose a package</span><span class="t-si">1 · Package එකක් තෝරන්න</span></legend>
+            <label class="choice">
+              <input type="radio" name="pkg" value="starter" data-price="2000" data-videos="1" data-label="Starter — Rs. 2,000" checked />
+              <span class="box"><span>Starter<small><span class="t-en">1 video · up to 2 min · 1-day delivery · 1 revision</span><span class="t-si">වීඩියෝ 1ක් · විනාඩි 2ක් වෙනකම් · දවසින් delivery · revision 1ක්</span></small></span><span class="amt">Rs. 2,000</span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="pkg" value="standard" data-price="4000" data-videos="2" data-label="Standard — Rs. 4,000" />
+              <span class="box"><span>Standard<small><span class="t-en">2 videos · up to 2 min each · 2-day delivery · 2 revisions</span><span class="t-si">වීඩියෝ 2ක් · එකක් විනාඩි 2ක් වෙනකම් · දවස් 2න් delivery · revisions 2ක්</span></small></span><span class="amt">Rs. 4,000</span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="pkg" value="premium" data-price="8000" data-videos="4" data-label="Premium — Rs. 8,000" />
+              <span class="box"><span>Premium<small><span class="t-en">4 videos · up to 2 min each · 4-day delivery · 3 revisions</span><span class="t-si">වීඩියෝ 4ක් · එකක් විනාඩි 2ක් වෙනකම් · දවස් 4න් delivery · revisions 3ක්</span></small></span><span class="amt">Rs. 8,000</span></span>
+            </label>
+          </fieldset>
+          <fieldset>
+            <legend><span class="t-en">2 · Add-ons (optional)</span><span class="t-si">2 · අමතර දේවල් (කැමති නම්)</span></legend>
+            <label class="choice addon-choice">
+              <input type="checkbox" name="addon" value="dual" data-price="700" data-label="Dual Voice — + Rs. 700" data-label-si="කටහඬ දෙකක් (Dual Voice) — + Rs. 700" />
+              <span class="box"><span><span class="t-en">Dual Voice</span><span class="t-si">කටහඬ දෙකක් (Dual Voice)</span><small><span class="t-en">Male + female, premium quality</span><span class="t-si">පිරිමි + ගැහැණු, premium quality</span></small></span><span class="amt">+ Rs. 700</span></span>
+            </label>
+            <label class="choice addon-choice">
+              <input type="checkbox" name="addon" value="research" data-price="1000" data-label="Research + Script by Us — + Rs. 1,000" data-label-si="Research + Script එක අපෙන් — + Rs. 1,000" />
+              <span class="box"><span><span class="t-en">Research + Script by Us</span><span class="t-si">Research + Script එක අපෙන්</span><small><span class="t-en">You send only the topic</span><span class="t-si">ඔයා එවන්නේ මාතෘකාව විතරයි</span></small></span><span class="amt">+ Rs. 1,000</span></span>
+            </label>
+            <label class="choice addon-choice">
+              <input type="checkbox" name="addon" value="subs" data-price="300" data-label="Subtitles — + Rs. 300" data-label-si="Subtitles (උපසිරැසි) — + Rs. 300" />
+              <span class="box"><span><span class="t-en">Subtitles</span><span class="t-si">Subtitles (උපසිරැසි)</span><small><span class="t-en">Word-by-word, Sinhala or English</span><span class="t-si">වචනයෙන් වචනයට, සිංහල හරි English</span></small></span><span class="amt">+ Rs. 300</span></span>
+            </label>
+            <label class="choice addon-choice">
+              <input type="checkbox" name="addon" value="bothlang" data-percent="50" data-label="Both Languages — + 50% of package" data-label-si="භාෂා දෙකම (Both Languages) — package එකෙන් + 50%" />
+              <span class="box"><span><span class="t-en">Both Languages</span><span class="t-si">භාෂා දෙකම</span><small><span class="t-en">Same video in English AND Sinhala — two versions</span><span class="t-si">එකම වීඩියෝ එක English සහ සිංහල — version දෙකක්</span></small></span><span class="amt">+ 50%</span></span>
+            </label>
+          </fieldset>
+          
+          <fieldset>
+            <legend><span class="t-en">3 · Your details</span><span class="t-si">3 · ඔයාගේ විස්තර</span></legend>
+            <p class="lang-subhead"><span class="t-en">Language — English / Sinhala / Both</span><span class="t-si">භාෂාව — English / සිංහල / දෙකම</span></p>
+            <label class="choice">
+              <input type="radio" name="lang" value="English" checked />
+              <span class="box"><span>English<small><span class="t-en">Video, voice &amp; script in English</span><span class="t-si">වීඩියෝ එක, කටහඬ සහ script එක English වලින්</span></small></span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="lang" value="Sinhala" />
+              <span class="box"><span>Sinhala — සිංහල<small><span class="t-en">Video, voice &amp; script in Sinhala</span><span class="t-si">වීඩියෝ එක, කටහඬ සහ script එක සිංහලෙන්</span></small></span></span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="lang" value="Both (add-on selected)" />
+              <span class="box"><span><span class="t-en">Both — English + Sinhala</span><span class="t-si">දෙකම — English + සිංහල</span><small><span class="t-en">Two versions of the same video — needs the Both Languages add-on above</span><span class="t-si">එකම වීඩියෝ එකේ version දෙකක් — උඩ තියෙන Both Languages add-on එක ඕන</span></small></span></span>
+            </label>
+          
+            <div class="order-field">
+              <label for="customerName"><span class="t-en">Your name</span><span class="t-si">ඔයාගේ නම</span> <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="customerName" name="customer-name" required autocomplete="name" data-ph-en="Your full name" data-ph-si="ඔයාගේ සම්පූර්ණ නම" />
+            </div>
+            <div class="order-field">
+              <label for="customerEmail"><span class="t-en">Your email</span><span class="t-si">ඔයාගේ email එක</span> <span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="customerEmail" name="customer-email" required autocomplete="email" data-ph-en="you@example.com" data-ph-si="you@example.com" />
+              <p class="field-hint"><span class="t-en">Order updates are sent to this email.</span><span class="t-si">ඕඩර් එක ගැන updates එවන්නේ මේ email එකටයි.</span></p>
+            </div>
+            <div class="order-field">
+              <label for="whatsapp"><span class="t-en">WhatsApp number</span><span class="t-si">WhatsApp අංකය</span> <span class="opt"><span class="t-en">(optional)</span><span class="t-si">(කැමති නම්)</span></span></label>
+              <input type="tel" id="whatsapp" name="whatsapp" autocomplete="tel" data-ph-en="+94 7X XXX XXXX" data-ph-si="+94 7X XXX XXXX" />
+            </div>
+            <div class="order-field">
+              <label for="videoType"><span class="t-en">What kind of video?</span><span class="t-si">මොන වගේ වීඩියෝ එකක්ද?</span></label>
+              <select id="videoType" name="video-type">
+                <option value="Faceless video" data-en="Faceless video" data-si="Faceless වීඩියෝ එක">Faceless video</option>
+                <option value="UGC product ad" data-en="UGC product ad" data-si="UGC product ad එක">UGC product ad</option>
+                <option value="Explainer video" data-en="Explainer video" data-si="Explainer වීඩියෝ එක">Explainer video</option>
+                <option value="2D cartoon story" data-en="2D cartoon story" data-si="2D cartoon කතාව">2D cartoon story</option>
+                <option value="Shorts editing" data-en="Shorts editing" data-si="Shorts edit කිරීම">Shorts editing</option>
+                <option value="Other" data-en="Other" data-si="වෙනත්">Other</option>
+              </select>
+            </div>
+            <div class="order-field">
+              <label for="videoSize"><span class="t-en">Video size / quality</span><span class="t-si">වීඩියෝ size එක / quality එක</span></label>
+              <select id="videoSize" name="video-size">
+                <option value="1K" data-en="1K — 1080p Full HD" data-si="1K — 1080p Full HD">1K — 1080p Full HD</option>
+                <option value="2K" data-en="2K — 1440p" data-si="2K — 1440p">2K — 1440p</option>
+                <option value="4K" data-en="4K — 2160p Ultra HD" data-si="4K — 2160p Ultra HD">4K — 2160p Ultra HD</option>
+              </select>
+            </div>
+            <div class="order-field">
+              <label for="videoLength"><span class="t-en">Video length (minutes)</span><span class="t-si">වීඩියෝ එකේ දිග (විනාඩි)</span></label>
+              <input type="number" id="videoLength" name="video-length" min="1" step="1" value="2" />
+              <p class="field-hint"><span class="t-en">First 2 minutes are included in the package price — each extra minute is + Rs. 1,000 per video.</span><span class="t-si">මුල් විනාඩි 2 package මිලට ඇතුළත් — වැඩිපුර විනාඩියකට + රුපියල් 1,000, වීඩියෝ එකකට.</span></p>
+            </div>
+            <div class="order-field">
+              <label for="mainLanguage"><span class="t-en">Main language</span><span class="t-si">ප්‍රධාන භාෂාව</span></label>
+              <select id="mainLanguage" name="main-language">
+                <option value="English" data-en="English" data-si="English">English</option>
+                <option value="Sinhala" data-en="Sinhala" data-si="සිංහල (Sinhala)">Sinhala</option>
+              </select>
+            </div>
+            <div class="order-field">
+              <label for="topic"><span class="t-en">Video topic / title</span><span class="t-si">වීඩියෝ මාතෘකාව / title එක</span> <span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="topic" name="topic" required data-ph-en="e.g. 10 facts about the deep ocean" data-ph-si="උදා: ගැඹුරු සාගරය ගැන කරුණු 10ක්" />
+            </div>
+            <div class="order-field">
+              <label for="scriptText"><span class="t-en">Your script</span><span class="t-si">ඔයාගේ script එක</span> <span class="opt"><span class="t-en">(optional)</span><span class="t-si">(කැමති නම්)</span></span></label>
+              <textarea id="scriptText" name="script" rows="6" data-ph-en="Paste your script here…" data-ph-si="ඔයාගේ script එක මෙතන paste කරන්න…"></textarea>
+              <p class="field-hint"><span class="t-en">Paste your script here — or leave this empty and tick 'Research + Script' above and we will write it for you.</span><span class="t-si">ඔයාගේ script එක මෙතන paste කරන්න — නැත්තන් මේක හිස්ව තියලා, උඩ තියෙන 'Research + Script' එක tick කරන්න, අපි ඔයා වෙනුවෙන් ඒක ලියනවා.</span></p>
+            </div>
+            <div class="order-field">
+              <label for="referenceLink"><span class="t-en">Reference link</span><span class="t-si">Reference link එක</span> <span class="opt"><span class="t-en">(optional)</span><span class="t-si">(කැමති නම්)</span></span></label>
+              <input type="url" id="referenceLink" name="reference-link" data-ph-en="https://" data-ph-si="https://" />
+              <p class="field-hint"><span class="t-en">Your channel or an example video you like.</span><span class="t-si">ඔයාගේ channel එක, හරි ඔයා කැමති උදාහරණ වීඩියෝ එකක්.</span></p>
+            </div>
+            <div class="order-field">
+              <label for="notes"><span class="t-en">Anything else we should know?</span><span class="t-si">අපි දැනගන්න ඕන වෙන මොනවා හරි තියෙනවද?</span> <span class="opt"><span class="t-en">(optional)</span><span class="t-si">(කැමති නම්)</span></span></label>
+              <textarea id="notes" name="notes" rows="3" data-ph-en="Anything else…" data-ph-si="වෙන මොනවා හරි…"></textarea>
+            </div>
+          </fieldset>
+        </div>
+        <div class="order-summary">
+          <h3><span class="t-en">Your order</span><span class="t-si">ඔයාගේ ඕඩර් එක</span></h3>
+          <div id="sumLines"></div>
+          <div class="sum-total"><span><span class="t-en">Total</span><span class="t-si">මුළු එකතුව</span></span><b id="sumTotal">Rs. 2,000</b></div>
+          <p class="sum-total" style="padding-top:0"><span></span><span id="sumUsd">≈ $10</span></p>
+          <button class="btn" type="submit" id="orderSubmitBtn"><span class="t-en">Send Order — </span><span class="t-si">ඕඩර් එක එවන්න — </span><span id="submitTotal">Rs. 2,000</span></button>
+          <p class="order-error" id="orderError" hidden role="alert"><span class="t-en">Sorry — your order could not be sent. Please try again, or send us a message through the contact form on the home page.</span><span class="t-si">සමාවෙන්න — ඔයාගේ ඕඩර් එක එවන්න බැරි වුණා. ආයෙත් උත්සාහ කරන්න, නැත්තන් මුල් පිටුවේ contact form එකෙන් අපිට message එකක් එවන්න.</span></p>
+          <p class="pay-note"><span class="t-en"><b>How to pay —</b> We accept Visa and Mastercard. After you send your order, we email you a secure payment link for your exact total.</span><span class="t-si"><b>ගෙවන විදිය —</b> Visa සහ Mastercard වලින් ගෙවන්න පුළුවන්. ඔයා ඕඩර් එක එවපු පස්සේ, ඔයාගේ මුළු ගාණට හරියන secure payment link එකක් අපි ඔයාට email කරනවා.</span></p>
+          <p class="direct-mail"><span class="t-en">Questions first? <a href="?page=home" data-nav-view="home">Send us a message</a> through the contact form — we reply by email.</span><span class="t-si">මුලින් ප්‍රශ්නයක් අහන්න ඕනෙද? Contact form එකෙන් <a href="?page=home" data-nav-view="home">අපිට message එකක් එවන්න</a> — අපි email එකෙන් උත්තර දෙනවා.</span></p>
+        </div>
+      </div>
+      </form>
+      <div class="order-success" id="orderSuccess" hidden tabindex="-1">
+        <h3><span class="t-en">Thank you!</span><span class="t-si">ස්තූතියි!</span></h3>
+        <p><span class="t-en">Order received! We will email you within 24 hours to confirm the details and payment.</span><span class="t-si">ඕඩර් එක ලැබුණා! විස්තර සහ ගෙවීම තහවුරු කරන්න පැය 24ක් ඇතුළත අපි ඔයාට email කරනවා.</span></p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENT PORTAL -->
+  <section class="block" id="portal" style="padding-top:56px;padding-bottom:56px" data-view="portal" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="t-en">Client Portal</span><span class="t-si">සේවාදායක Portal එක</span></h2>
+        <p><span class="t-en">Register or log in with your email to see your orders, your delivered videos and your payment history — all in one place, under your own name.</span><span class="t-si">ඔයාගේ email එකෙන් ලියාපදිංචි වෙන්න හරි log in වෙන්න — ඔයාගේ ඕඩර්, delivery වුණු වීඩියෝ සහ ගෙවීම් ඉතිහාසය ඔක්කොම එකම තැනින්, ඔයාගේම නමින්.</span></p>
+      </div>
+
+      <div class="portal-card">
+        <!-- Logged-out view -->
+        <div id="portalLoggedOut">
+          <!-- Login mode (shown by default) -->
+          <div id="portalLoginMode">
+            <h3><span class="t-en">Log In</span><span class="t-si">Log In වෙන්න</span></h3>
+            <p class="sub"><span class="t-en">Welcome back — enter your email and password to see your orders, your delivered videos and your payment history.</span><span class="t-si">ආයෙත් සාදරයෙන් පිළිගන්නවා — ඔයාගේ ඕඩර්, delivery වුණු වීඩියෝ සහ ගෙවීම් ඉතිහාසය බලන්න ඔයාගේ email එකයි password එකයි දාන්න.</span></p>
+            <form id="portalLoginForm" novalidate>
+              <div class="portal-field">
+                <label for="portalEmail"><span class="t-en">Email address</span><span class="t-si">Email ලිපිනය</span></label>
+                <input type="email" id="portalEmail" name="email" autocomplete="email" required />
+              </div>
+              <div class="portal-field">
+                <label for="portalPassword"><span class="t-en">Password</span><span class="t-si">මුරපදය (Password)</span></label>
+                <input type="password" id="portalPassword" name="password" autocomplete="current-password" required />
+              </div>
+              <div class="portal-actions">
+                <button type="submit" class="btn" id="portalLoginBtn"><span class="t-en">Log In</span><span class="t-si">Log In වෙන්න</span></button>
+              </div>
+            </form>
+            <p class="portal-switch"><span class="t-en">Don&#8217;t have an account?</span><span class="t-si">ගිණුමක් නැද්ද?</span> <button type="button" class="portal-switch-link" id="showRegisterBtn"><span class="t-en">Create an account</span><span class="t-si">ගිණුමක් හදන්න</span></button></p>
+          </div>
+          <!-- Register mode -->
+          <div id="portalRegisterMode" hidden>
+            <h3><span class="t-en">Create an account</span><span class="t-si">ගිණුමක් හදන්න</span></h3>
+            <p class="sub"><span class="t-en">New client? Fill in all the details below, then press <b>Create Account</b> — we will email you a confirmation link to finish registering.</span><span class="t-si">අලුත් client කෙනෙක්ද? පහළ විස්තර ඔක්කොම පුරවලා <b>Create Account</b> ඔබන්න — ලියාපදිංචිය ඉවර කරන්න තහවුරු කරන link එකක් අපි email කරනවා.</span></p>
+            <form id="portalRegisterForm" novalidate>
+            <div class="portal-field">
+              <label for="portalName"><span class="t-en">Full name</span><span class="t-si">සම්පූර්ණ නම</span></label>
+              <input type="text" id="portalName" name="full-name" autocomplete="name" />
+            </div>
+            <div class="portal-field">
+              <label for="portalDob"><span class="t-en">Date of birth</span><span class="t-si">උපන් දිනය</span></label>
+              <input type="date" id="portalDob" name="date-of-birth" autocomplete="bday" />
+            </div>
+            <div class="portal-field">
+              <label for="portalCountry"><span class="t-en">Country</span><span class="t-si">රට</span></label>
+              <select id="portalCountry" name="country" autocomplete="country-name">
+                <option value="" data-en="Select your country…" data-si="ඔයාගේ රට තෝරන්න…">Select your country…</option>
+                <option value="Afghanistan">Afghanistan</option>
+                <option value="Albania">Albania</option>
+                <option value="Algeria">Algeria</option>
+                <option value="Andorra">Andorra</option>
+                <option value="Angola">Angola</option>
+                <option value="Antigua and Barbuda">Antigua and Barbuda</option>
+                <option value="Argentina">Argentina</option>
+                <option value="Armenia">Armenia</option>
+                <option value="Australia">Australia</option>
+                <option value="Austria">Austria</option>
+                <option value="Azerbaijan">Azerbaijan</option>
+                <option value="Bahamas">Bahamas</option>
+                <option value="Bahrain">Bahrain</option>
+                <option value="Bangladesh">Bangladesh</option>
+                <option value="Barbados">Barbados</option>
+                <option value="Belarus">Belarus</option>
+                <option value="Belgium">Belgium</option>
+                <option value="Belize">Belize</option>
+                <option value="Benin">Benin</option>
+                <option value="Bhutan">Bhutan</option>
+                <option value="Bolivia">Bolivia</option>
+                <option value="Bosnia and Herzegovina">Bosnia and Herzegovina</option>
+                <option value="Botswana">Botswana</option>
+                <option value="Brazil">Brazil</option>
+                <option value="Brunei">Brunei</option>
+                <option value="Bulgaria">Bulgaria</option>
+                <option value="Burkina Faso">Burkina Faso</option>
+                <option value="Burundi">Burundi</option>
+                <option value="Cabo Verde">Cabo Verde</option>
+                <option value="Cambodia">Cambodia</option>
+                <option value="Cameroon">Cameroon</option>
+                <option value="Canada">Canada</option>
+                <option value="Central African Republic">Central African Republic</option>
+                <option value="Chad">Chad</option>
+                <option value="Chile">Chile</option>
+                <option value="China">China</option>
+                <option value="Colombia">Colombia</option>
+                <option value="Comoros">Comoros</option>
+                <option value="Congo (Brazzaville)">Congo (Brazzaville)</option>
+                <option value="Congo (Kinshasa)">Congo (Kinshasa)</option>
+                <option value="Costa Rica">Costa Rica</option>
+                <option value="Croatia">Croatia</option>
+                <option value="Cuba">Cuba</option>
+                <option value="Cyprus">Cyprus</option>
+                <option value="Czechia">Czechia</option>
+                <option value="Denmark">Denmark</option>
+                <option value="Djibouti">Djibouti</option>
+                <option value="Dominica">Dominica</option>
+                <option value="Dominican Republic">Dominican Republic</option>
+                <option value="Ecuador">Ecuador</option>
+                <option value="Egypt">Egypt</option>
+                <option value="El Salvador">El Salvador</option>
+                <option value="Equatorial Guinea">Equatorial Guinea</option>
+                <option value="Eritrea">Eritrea</option>
+                <option value="Estonia">Estonia</option>
+                <option value="Eswatini">Eswatini</option>
+                <option value="Ethiopia">Ethiopia</option>
+                <option value="Fiji">Fiji</option>
+                <option value="Finland">Finland</option>
+                <option value="France">France</option>
+                <option value="Gabon">Gabon</option>
+                <option value="Gambia">Gambia</option>
+                <option value="Georgia">Georgia</option>
+                <option value="Germany">Germany</option>
+                <option value="Ghana">Ghana</option>
+                <option value="Greece">Greece</option>
+                <option value="Grenada">Grenada</option>
+                <option value="Guatemala">Guatemala</option>
+                <option value="Guinea">Guinea</option>
+                <option value="Guinea-Bissau">Guinea-Bissau</option>
+                <option value="Guyana">Guyana</option>
+                <option value="Haiti">Haiti</option>
+                <option value="Honduras">Honduras</option>
+                <option value="Hungary">Hungary</option>
+                <option value="Iceland">Iceland</option>
+                <option value="India">India</option>
+                <option value="Indonesia">Indonesia</option>
+                <option value="Iran">Iran</option>
+                <option value="Iraq">Iraq</option>
+                <option value="Ireland">Ireland</option>
+                <option value="Israel">Israel</option>
+                <option value="Italy">Italy</option>
+                <option value="Ivory Coast">Ivory Coast</option>
+                <option value="Jamaica">Jamaica</option>
+                <option value="Japan">Japan</option>
+                <option value="Jordan">Jordan</option>
+                <option value="Kazakhstan">Kazakhstan</option>
+                <option value="Kenya">Kenya</option>
+                <option value="Kiribati">Kiribati</option>
+                <option value="Kuwait">Kuwait</option>
+                <option value="Kyrgyzstan">Kyrgyzstan</option>
+                <option value="Laos">Laos</option>
+                <option value="Latvia">Latvia</option>
+                <option value="Lebanon">Lebanon</option>
+                <option value="Lesotho">Lesotho</option>
+                <option value="Liberia">Liberia</option>
+                <option value="Libya">Libya</option>
+                <option value="Liechtenstein">Liechtenstein</option>
+                <option value="Lithuania">Lithuania</option>
+                <option value="Luxembourg">Luxembourg</option>
+                <option value="Madagascar">Madagascar</option>
+                <option value="Malawi">Malawi</option>
+                <option value="Malaysia">Malaysia</option>
+                <option value="Maldives">Maldives</option>
+                <option value="Mali">Mali</option>
+                <option value="Malta">Malta</option>
+                <option value="Marshall Islands">Marshall Islands</option>
+                <option value="Mauritania">Mauritania</option>
+                <option value="Mauritius">Mauritius</option>
+                <option value="Mexico">Mexico</option>
+                <option value="Micronesia">Micronesia</option>
+                <option value="Moldova">Moldova</option>
+                <option value="Monaco">Monaco</option>
+                <option value="Mongolia">Mongolia</option>
+                <option value="Montenegro">Montenegro</option>
+                <option value="Morocco">Morocco</option>
+                <option value="Mozambique">Mozambique</option>
+                <option value="Myanmar">Myanmar</option>
+                <option value="Namibia">Namibia</option>
+                <option value="Nauru">Nauru</option>
+                <option value="Nepal">Nepal</option>
+                <option value="Netherlands">Netherlands</option>
+                <option value="New Zealand">New Zealand</option>
+                <option value="Nicaragua">Nicaragua</option>
+                <option value="Niger">Niger</option>
+                <option value="Nigeria">Nigeria</option>
+                <option value="North Korea">North Korea</option>
+                <option value="North Macedonia">North Macedonia</option>
+                <option value="Norway">Norway</option>
+                <option value="Oman">Oman</option>
+                <option value="Pakistan">Pakistan</option>
+                <option value="Palau">Palau</option>
+                <option value="Palestine">Palestine</option>
+                <option value="Panama">Panama</option>
+                <option value="Papua New Guinea">Papua New Guinea</option>
+                <option value="Paraguay">Paraguay</option>
+                <option value="Peru">Peru</option>
+                <option value="Philippines">Philippines</option>
+                <option value="Poland">Poland</option>
+                <option value="Portugal">Portugal</option>
+                <option value="Qatar">Qatar</option>
+                <option value="Romania">Romania</option>
+                <option value="Russia">Russia</option>
+                <option value="Rwanda">Rwanda</option>
+                <option value="Saint Kitts and Nevis">Saint Kitts and Nevis</option>
+                <option value="Saint Lucia">Saint Lucia</option>
+                <option value="Saint Vincent and the Grenadines">Saint Vincent and the Grenadines</option>
+                <option value="Samoa">Samoa</option>
+                <option value="San Marino">San Marino</option>
+                <option value="Sao Tome and Principe">Sao Tome and Principe</option>
+                <option value="Saudi Arabia">Saudi Arabia</option>
+                <option value="Senegal">Senegal</option>
+                <option value="Serbia">Serbia</option>
+                <option value="Seychelles">Seychelles</option>
+                <option value="Sierra Leone">Sierra Leone</option>
+                <option value="Singapore">Singapore</option>
+                <option value="Slovakia">Slovakia</option>
+                <option value="Slovenia">Slovenia</option>
+                <option value="Solomon Islands">Solomon Islands</option>
+                <option value="Somalia">Somalia</option>
+                <option value="South Africa">South Africa</option>
+                <option value="South Korea">South Korea</option>
+                <option value="South Sudan">South Sudan</option>
+                <option value="Spain">Spain</option>
+                <option value="Sri Lanka">Sri Lanka</option>
+                <option value="Sudan">Sudan</option>
+                <option value="Suriname">Suriname</option>
+                <option value="Sweden">Sweden</option>
+                <option value="Switzerland">Switzerland</option>
+                <option value="Syria">Syria</option>
+                <option value="Taiwan">Taiwan</option>
+                <option value="Tajikistan">Tajikistan</option>
+                <option value="Tanzania">Tanzania</option>
+                <option value="Thailand">Thailand</option>
+                <option value="Timor-Leste">Timor-Leste</option>
+                <option value="Togo">Togo</option>
+                <option value="Tonga">Tonga</option>
+                <option value="Trinidad and Tobago">Trinidad and Tobago</option>
+                <option value="Tunisia">Tunisia</option>
+                <option value="Turkey">Turkey</option>
+                <option value="Turkmenistan">Turkmenistan</option>
+                <option value="Tuvalu">Tuvalu</option>
+                <option value="Uganda">Uganda</option>
+                <option value="Ukraine">Ukraine</option>
+                <option value="United Arab Emirates">United Arab Emirates</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="United States">United States</option>
+                <option value="Uruguay">Uruguay</option>
+                <option value="Uzbekistan">Uzbekistan</option>
+                <option value="Vanuatu">Vanuatu</option>
+                <option value="Vatican City">Vatican City</option>
+                <option value="Venezuela">Venezuela</option>
+                <option value="Vietnam">Vietnam</option>
+                <option value="Yemen">Yemen</option>
+                <option value="Zambia">Zambia</option>
+                <option value="Zimbabwe">Zimbabwe</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="portal-field">
+              <label for="portalPhone"><span class="t-en">Phone number</span><span class="t-si">දුරකථන අංකය</span></label>
+              <input type="tel" id="portalPhone" name="phone-number" autocomplete="tel" />
+            </div>
+            <div class="portal-field">
+              <label for="portalRegEmail"><span class="t-en">Email address</span><span class="t-si">Email ලිපිනය</span></label>
+              <input type="email" id="portalRegEmail" name="register-email" autocomplete="email" required />
+            </div>
+            <div class="portal-field">
+              <label for="portalRegPassword"><span class="t-en">Password</span><span class="t-si">මුරපදය (Password)</span></label>
+              <input type="password" id="portalRegPassword" name="register-password" autocomplete="new-password" required />
+            </div>
+            <div class="portal-actions">
+              <button type="submit" class="btn" id="portalRegisterBtn"><span class="t-en">Create Account</span><span class="t-si">ගිණුමක් හදන්න (Create Account)</span></button>
+            </div>
+            </form>
+            <p class="portal-switch"><span class="t-en">Already have an account?</span><span class="t-si">දැනටමත් ගිණුමක් තියෙනවද?</span> <button type="button" class="portal-switch-link" id="showLoginBtn"><span class="t-en">Log In</span><span class="t-si">Log In වෙන්න</span></button></p>
+          </div>
+        </div>
+
+        <!-- Logged-in view -->
+        <div id="portalLoggedIn" hidden>
+          <h3 class="portal-welcome" id="portalWelcome"></h3>
+          <div class="portal-userbar">
+            <p class="portal-user" style="margin:0"><span class="t-en">Logged in as</span><span class="t-si">Log in වෙලා ඉන්නේ</span> <b id="portalUserEmail"></b></p>
+            <button type="button" class="btn ghost small" id="portalLogoutBtn"><span class="t-en">Log Out</span><span class="t-si">Log Out වෙන්න</span></button>
+          </div>
+
+          <div class="portal-tabs" role="tablist" aria-label="My account / මගේ ගිණුම">
+            <button type="button" class="portal-tab active" id="tabBtnOrders" data-tab="orders" role="tab" aria-selected="true"><span class="t-en">My Orders</span><span class="t-si">මගේ ඕඩර්</span></button>
+            <button type="button" class="portal-tab" id="tabBtnVideos" data-tab="videos" role="tab" aria-selected="false"><span class="t-en">My Videos</span><span class="t-si">මගේ වීඩියෝ</span></button>
+            <button type="button" class="portal-tab" id="tabBtnPayments" data-tab="payments" role="tab" aria-selected="false"><span class="t-en">Payment History</span><span class="t-si">ගෙවීම් ඉතිහාසය</span></button>
+          </div>
+
+          <!-- My Orders panel -->
+          <div class="portal-panel" id="panelOrders" role="tabpanel">
+            <p class="portal-loading" id="ordersLoading" hidden><span class="t-en">Loading your orders…</span><span class="t-si">ඔයාගේ ඕඩර් load වෙනවා…</span></p>
+            <div class="video-list" id="orderList"></div>
+            <div class="portal-empty" id="ordersEmpty" hidden><span class="t-en">No orders yet — orders you place will appear here.</span><span class="t-si">තවම ඕඩර් නෑ — ඔයා දාන ඕඩර් මෙතන පෙනෙයි.</span></div>
+          </div>
+
+          <!-- My Videos panel -->
+          <div class="portal-panel" id="panelVideos" role="tabpanel" hidden>
+            <p class="portal-loading" id="portalLoading" hidden><span class="t-en">Loading your videos…</span><span class="t-si">ඔයාගේ වීඩියෝ load වෙනවා…</span></p>
+            <div class="video-list" id="videoList"></div>
+            <div class="portal-empty" id="portalEmpty" hidden><span class="t-en">No videos yet — your delivered videos will appear here.</span><span class="t-si">තවම වීඩියෝ නෑ — ඔයාට delivery කරන වීඩියෝ මෙතන පෙනෙයි.</span></div>
+          </div>
+
+          <!-- Payment History panel -->
+          <div class="portal-panel" id="panelPayments" role="tabpanel" hidden>
+            <p class="portal-loading" id="paymentsLoading" hidden><span class="t-en">Loading your payments…</span><span class="t-si">ඔයාගේ ගෙවීම් load වෙනවා…</span></p>
+            <div class="video-list" id="paymentList"></div>
+            <div class="portal-empty" id="paymentsEmpty" hidden><span class="t-en">No payments yet — your payment history will appear here.</span><span class="t-si">තවම ගෙවීම් නෑ — ඔයාගේ ගෙවීම් ඉතිහාසය මෙතන පෙනෙයි.</span></div>
+          </div>
+        </div>
+
+        <div class="portal-msg" id="portalMsg" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POLICIES -->
+  <section class="block alt" id="policies" data-view="policies" hidden>
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="t-en">Policies</span><span class="t-si">නීති රීති</span></h2>
+        <p><span class="t-en">Clear terms, agreed before any work starts — the same terms apply to every order.</span><span class="t-si">වැඩ පටන් ගන්න කලින් එකඟ වෙන පැහැදිලි නීති — හැම ඕඩර් එකකටම එකම නීති.</span></p>
+      </div>
+
+      <article class="policy" id="terms">
+        <h3><span class="t-en">Terms of Service</span><span class="t-si">සේවා නියමයන්</span></h3>
+        <ul>
+          <li><span class="t-en">Every video is produced from a script that you approve before production begins. Production starts only after script approval and payment.</span><span class="t-si">හැම වීඩියෝ එකක්ම හදන්නේ production පටන් ගන්න කලින් ඔයා approve කරපු script එකකින්. Production පටන් ගන්නේ script එක approve කරලා ගෙව්වට පස්සේ විතරයි.</span></li>
+          <li><span class="t-en">Delivery times run from the date of script approval and payment, and follow the package you selected.</span><span class="t-si">Delivery කාලය ගණන් ගන්නේ script එක approve කරලා ගෙවපු දවසේ ඉඳන්, ඔයා තෝරපු package එක අනුව.</span></li>
+          <li><span class="t-en">Revisions are included as stated in your package (Starter 1, Standard 2, Premium 3). A revision adjusts the delivered video; it does not change the approved topic or script direction.</span><span class="t-si">Revisions ඔයාගේ package එකේ කියලා තියෙන ගාණට ඇතුළත් (Starter 1, Standard 2, Premium 3). Revision එකකින් කරන්නේ delivery කරපු වීඩියෝ එක adjust කරන එක; approve කරපු මාතෘකාව හරි script එකේ දිශාව හරි වෙනස් වෙන්නේ නෑ.</span></li>
+          <li><span class="t-en">Changing the topic after script approval counts as a new order.</span><span class="t-si">Script එක approve කරාට පස්සේ මාතෘකාව වෙනස් කරනවා නම් ඒක අලුත් ඕඩර් එකක් විදියට ගණන් ගන්නවා.</span></li>
+          <li><span class="t-en">On full payment, you may publish and monetise the delivered video on your own channels and accounts.</span><span class="t-si">සම්පූර්ණයෙන් ගෙව්වට පස්සේ, delivery කරපු වීඩියෝ එක ඔයාගේම චැනල් සහ accounts වල publish කරන්න සහ monetise කරන්න පුළුවන්.</span></li>
+          <li><span class="t-en">Our liability for any order is limited to the amount paid for that order.</span><span class="t-si">ඕනෑම ඕඩර් එකකට අපේ වගකීම ඒ ඕඩර් එකට ගෙවපු ගාණට සීමා වෙනවා.</span></li>
+        </ul>
+      </article>
+
+      <article class="policy" id="refunds">
+        <h3><span class="t-en">Refund &amp; Revision Policy</span><span class="t-si">මුදල් ආපසු ගෙවීම සහ Revision නීතිය</span></h3>
+        <ul>
+          <li><span class="t-en">Full refund if you cancel before script approval — no questions, no fees.</span><span class="t-si">Script එක approve කරන්න කලින් cancel කරොත් සම්පූර්ණ මුදලම ආපසු — ප්‍රශ්න නෑ, ගාස්තු නෑ.</span></li>
+          <li><span class="t-en">After script approval, the revisions included in your package apply, and we work with you to get the video right.</span><span class="t-si">Script එක approve කරාට පස්සේ, ඔයාගේ package එකේ revisions ඇතුළත් වෙනවා, වීඩියෝ එක හරියට හදාගන්න අපි ඔයා එක්ක වැඩ කරනවා.</span></li>
+          <li><span class="t-en">Full refund if the delivered video does not match the approved script and the problem cannot be fixed, or if the delivered file is technically defective.</span><span class="t-si">Delivery කරපු වීඩියෝ එක approve කරපු script එකට ගැලපෙන්නේ නැත්තන් සහ ඒ ප්‍රශ්නය හදන්න බැරි නම්, හරි delivery කරපු file එකේ technical දෝෂයක් තියෙනවා නම්, සම්පූර්ණ මුදලම ආපසු.</span></li>
+          <li><span class="t-en">No refunds after final delivery, except for defective files as described above.</span><span class="t-si">Final delivery එකෙන් පස්සේ මුදල් ආපසු ගෙවන්නේ නෑ — උඩ කියපු දෝෂ සහිත files වලට ඇරෙන්න.</span></li>
+          <li><span class="t-en">Refunds are made via the original payment method within 7 business days.</span><span class="t-si">මුදල් ආපසු ගෙවන්නේ මුලින් ගෙවපු විදියටම, වැඩ කරන දවස් 7ක් ඇතුළත.</span></li>
+        </ul>
+      </article>
+
+      <article class="policy" id="privacy">
+        <h3><span class="t-en">Privacy Policy</span><span class="t-si">පෞද්ගලිකත්ව නීතිය</span></h3>
+        <ul>
+          <li><span class="t-en">We collect only your name, email address and order details — what we need to make and deliver your video.</span><span class="t-si">අපි එකතු කරන්නේ ඔයාගේ නම, email address එක සහ ඕඩර් විස්තර විතරයි — වීඩියෝ එක හදලා delivery කරන්න ඕන දේවල් විතරයි.</span></li>
+          <li><span class="t-en">Payments are processed by payment providers. We never see or store your card details.</span><span class="t-si">ගෙවීම් කරන්නේ payment providers ලා හරහා. ඔයාගේ card විස්තර අපි කවදාවත් දකින්නේවත්, තියාගන්නේවත් නෑ.</span></li>
+          <li><span class="t-en">We never sell or share your personal data with third parties for marketing.</span><span class="t-si">ඔයාගේ personal data අපි කවදාවත් marketing වලට third parties ලට විකුණන්නේවත් share කරන්නේවත් නෑ.</span></li>
+          <li><span class="t-en">Short excerpts of finished videos may be shown in our portfolio, unless you opt out at order time — just tell us in your order email.</span><span class="t-si">ඉවර කරපු වීඩියෝ වල කෙටි කොටස් අපේ portfolio එකේ පෙන්වන්න පුළුවන් — ඕඩර් කරන වෙලාවේ opt out කරන්නේ නැත්තන් විතරයි; ඕඩර් email එකේ අපිට කියන්න විතරයි ඕන.</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<div class="sticky-order" role="complementary" aria-label="Order">
+  <span class="sticky-text"><span class="t-en">Videos from <b>Rs. 2,000</b> · 1-day delivery</span><span class="t-si">වීඩියෝ <b>Rs. 2,000</b> සිට · දවසින් delivery</span></span>
+  <a class="btn small" href="?page=order" data-nav-view="order"><span class="t-en">Order Now →</span><span class="t-si">දැන්ම ඕඩර් කරන්න →</span></a>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="wordmark" href="?page=home" data-nav-view="home">IDIOTIFY LAB<span>.</span><small>FACELESS AI VIDEO STUDIO</small></a>
+        <p style="color:var(--ink-3);max-width:32em;margin:14px 0 0"><span class="t-en">Faceless AI videos in English &amp; Sinhala for YouTube, TikTok, Facebook and Instagram.</span><span class="t-si">YouTube, TikTok, Facebook සහ Instagram වලට English සහ සිංහල faceless AI වීඩියෝ.</span></p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#showreel"><span class="t-en">Watch the Showreel</span><span class="t-si">Showreel එක බලන්න</span></a>
+        <a href="#samples"><span class="t-en">Samples — Sinhala, Cartoon &amp; Ads</span><span class="t-si">Samples — සිංහල, Cartoon සහ Ads</span></a>
+        <a href="#languages"><span class="t-en">Languages — EN + Sinhala</span><span class="t-si">භාෂා — EN + සිංහල</span></a>
+        <a href="#services"><span class="t-en">Services</span><span class="t-si">සේවා</span></a>
+        <a href="#prices"><span class="t-en">Prices</span><span class="t-si">මිල ගණන්</span></a>
+        <a href="?page=order" data-nav-view="order"><span class="t-en">Order</span><span class="t-si">ඕඩර් කරන්න</span></a>
+        <a href="#contact"><span class="t-en">Contact</span><span class="t-si">අපිට ලියන්න</span></a>
+        <a href="#terms"><span class="t-en">Terms of Service</span><span class="t-si">සේවා නියමයන්</span></a>
+        <a href="#refunds"><span class="t-en">Refund &amp; Revision Policy</span><span class="t-si">මුදල් ආපසු සහ Revision නීතිය</span></a>
+        <a href="#privacy"><span class="t-en">Privacy Policy</span><span class="t-si">පෞද්ගලිකත්ව නීතිය</span></a>
+      </nav>
+    </div>
+    <p class="fine"><span class="t-en">© 2026 Idiotify Lab — AI Video Studio. Prices in Sri Lankan Rupees; USD figures are approximate. Delivery times run from script approval and payment.</span><span class="t-si">© 2026 Idiotify Lab — AI Video Studio. මිල ගණන් ලංකා රුපියල් වලින්; USD ගණන් ආසන්න අගයන්. Delivery කාලය ගණන් ගන්නේ script එක approve කරලා ගෙවපු දවසේ ඉඳන්.</span></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var form = document.getElementById('orderForm');
+  var sumLines = document.getElementById('sumLines');
+  var sumTotal = document.getElementById('sumTotal');
+  var sumUsd = document.getElementById('sumUsd');
+  var submitTotal = document.getElementById('submitTotal');
+  var hiddenPackage = document.getElementById('hiddenPackage');
+  var hiddenAddons = document.getElementById('hiddenAddons');
+  var hiddenTotal = document.getElementById('hiddenTotal');
+  var RATE = 300; // approx LKR per USD, matches the ≈ prices shown on the page
+
+  function fmt(n){ return 'Rs. ' + n.toLocaleString('en-US'); }
+
+  function isSi(){ return document.body.classList.contains('si'); }
+  function displayLabel(el){
+    if (isSi() && el.getAttribute('data-label-si')) return el.getAttribute('data-label-si');
+    return el.getAttribute('data-label');
+  }
+  function langDisplay(lang){
+    if (!isSi()) return lang;
+    if (lang === 'English') return 'English';
+    if (lang === 'Sinhala') return 'සිංහල';
+    return 'දෙකම — English + සිංහල';
+  }
+
+  function current(){
+    var pkg = form.querySelector('input[name="pkg"]:checked');
+    var pkgPrice = parseInt(pkg.getAttribute('data-price'), 10);
+    var items = [{ label: displayLabel(pkg), emailLabel: pkg.getAttribute('data-label'), amount: pkgPrice }];
+    var total = pkgPrice;
+    var lenEl = document.getElementById('videoLength');
+    var minutes = lenEl ? parseInt(lenEl.value, 10) : 2;
+    if (isNaN(minutes) || minutes < 1) minutes = 2;
+    var extraMins = Math.max(0, minutes - 2);
+    if (extraMins > 0) {
+      var vids = parseInt(pkg.getAttribute('data-videos'), 10) || 1;
+      var extraAmt = extraMins * 1000 * vids;
+      var extraLabel = isSi()
+        ? ('වැඩිපුර දිග — විනාඩි ' + extraMins + ' × වීඩියෝ ' + vids)
+        : ('Extra length — ' + extraMins + ' min × ' + vids + (vids > 1 ? ' videos' : ' video'));
+      items.push({ label: extraLabel, emailLabel: 'Extra length — ' + extraMins + ' min x ' + vids + ' video(s)', amount: extraAmt });
+      total += extraAmt;
+    }
+    var addons = form.querySelectorAll('input[name="addon"]:checked');
+    addons.forEach(function(a){
+      var amt;
+      if (a.hasAttribute('data-percent')) {
+        amt = Math.round(pkgPrice * parseInt(a.getAttribute('data-percent'), 10) / 100);
+      } else {
+        amt = parseInt(a.getAttribute('data-price'), 10);
+      }
+      items.push({ label: displayLabel(a), emailLabel: a.getAttribute('data-label'), amount: amt });
+      total += amt;
+    });
+    var lang = form.querySelector('input[name="lang"]:checked').value;
+    return { items: items, total: total, lang: lang, pkgLabel: pkg.getAttribute('data-label') };
+  }
+
+  function render(){
+    var c = current();
+    sumLines.innerHTML = '';
+    c.items.forEach(function(it){
+      var row = document.createElement('div');
+      row.className = 'sum-line';
+      var l = document.createElement('span'); l.textContent = it.label;
+      var r = document.createElement('span'); r.textContent = fmt(it.amount);
+      row.appendChild(l); row.appendChild(r);
+      sumLines.appendChild(row);
+    });
+    var langRow = document.createElement('div');
+    langRow.className = 'sum-line';
+    var ll = document.createElement('span'); ll.textContent = isSi() ? 'භාෂාව' : 'Language';
+    var lr = document.createElement('span'); lr.textContent = langDisplay(c.lang);
+    langRow.appendChild(ll); langRow.appendChild(lr);
+    sumLines.appendChild(langRow);
+
+    sumTotal.textContent = fmt(c.total);
+    sumUsd.textContent = '≈ $' + Math.round(c.total / RATE);
+
+    // Keep the submitted hidden fields and the submit button in step with the live total.
+    submitTotal.textContent = fmt(c.total);
+    hiddenPackage.value = c.pkgLabel;
+    var addonLabels = c.items.slice(1).map(function(it){ return it.emailLabel; });
+    hiddenAddons.value = addonLabels.length ? addonLabels.join('; ') : 'None';
+    hiddenTotal.value = fmt(c.total) + ' (≈ $' + Math.round(c.total / RATE) + ')';
+  }
+
+  form.addEventListener('change', render);
+  var lenInput = document.getElementById('videoLength');
+  if (lenInput) lenInput.addEventListener('input', render);
+
+  // Package card "Choose" buttons pre-select the matching package in the order form.
+  document.querySelectorAll('[data-pick]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var radio = form.querySelector('input[name="pkg"][value="' + btn.getAttribute('data-pick') + '"]');
+      if (radio) { radio.checked = true; render(); }
+    });
+  });
+
+  // Sample "Order this style" buttons pre-fill package, language and add-ons.
+  document.querySelectorAll('[data-sample-order]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pkgVal = btn.getAttribute('data-pkg');
+      if (pkgVal) {
+        var pkgRadio = form.querySelector('input[name="pkg"][value="' + pkgVal + '"]');
+        if (pkgRadio) pkgRadio.checked = true;
+      }
+      var langVal = btn.getAttribute('data-lang');
+      if (langVal) {
+        var langRadio = form.querySelector('input[name="lang"][value="' + langVal + '"]');
+        if (langRadio) langRadio.checked = true;
+      }
+      var addonsVal = btn.getAttribute('data-addons');
+      if (addonsVal) {
+        addonsVal.split(',').forEach(function(v){
+          var box = form.querySelector('input[name="addon"][value="' + v.trim() + '"]');
+          if (box) box.checked = true;
+        });
+      }
+      render();
+    });
+  });
+
+  // Language toggle: EN / සිංහල switches the page text (in-memory only for this visit).
+  var langEn = document.getElementById('langEn');
+  var langSi = document.getElementById('langSi');
+  function setLang(si){
+    document.body.classList.toggle('si', si);
+    document.documentElement.lang = si ? 'si' : 'en';
+    langEn.classList.toggle('active', !si);
+    langSi.classList.toggle('active', si);
+    langEn.setAttribute('aria-pressed', String(!si));
+    langSi.setAttribute('aria-pressed', String(si));
+    applyFieldLang();
+    render();
+  }
+  langEn.addEventListener('click', function(){ setLang(false); });
+  langSi.addEventListener('click', function(){ setLang(true); });
+
+  // Keep the "Both" language choice and the Both Languages add-on in sync.
+  var bothBox = form.querySelector('input[name="addon"][value="bothlang"]');
+  form.addEventListener('change', function(){
+    var langVal = form.querySelector('input[name="lang"]:checked').value;
+    if (langVal.indexOf('Both') === 0 && !bothBox.checked) {
+      bothBox.checked = true;
+      render();
+    } else if (langVal.indexOf('Both') !== 0 && bothBox.checked) {
+      // Add-on unticked manually while "Both" is chosen is fine; only auto-add, never auto-remove.
+    }
+  });
+
+  // ---- Detail fields: bilingual select options and placeholders ----
+  var typeSelect = document.getElementById('videoType');
+  var mainLangSelect = document.getElementById('mainLanguage');
+  var sizeSelect = document.getElementById('videoSize');
+  function applyFieldLang(){
+    var si = isSi();
+    [typeSelect, mainLangSelect, sizeSelect].forEach(function(sel){
+      if (!sel) return;
+      Array.prototype.forEach.call(sel.options, function(opt){
+        var t = si ? opt.getAttribute('data-si') : opt.getAttribute('data-en');
+        if (t) opt.textContent = t;
+      });
+    });
+    form.querySelectorAll('[data-ph-en]').forEach(function(el){
+      el.placeholder = si ? el.getAttribute('data-ph-si') : el.getAttribute('data-ph-en');
+    });
+  }
+
+  // Keep the "Main language" select and the language choices above in sync.
+  if (mainLangSelect) {
+    mainLangSelect.addEventListener('change', function(){
+      var r = form.querySelector('input[name="lang"][value="' + mainLangSelect.value + '"]');
+      if (r && !r.checked) { r.checked = true; render(); }
+    });
+  }
+  form.addEventListener('change', function(){
+    var lv = form.querySelector('input[name="lang"]:checked').value;
+    if ((lv === 'English' || lv === 'Sinhala') && mainLangSelect && mainLangSelect.value !== lv) {
+      mainLangSelect.value = lv;
+    }
+  });
+
+  // ---- Save the order to the Supabase `orders` table. Every order is
+  // saved, logged in or not: a logged-in visitor's order uses their account
+  // email; anyone else's uses the email typed into the order form
+  // (anonymous insert). Resolves true when the insert succeeds, false on
+  // any failure, so the caller can decide between success and error.
+  function buildOrderRow(clientEmail){
+    var c = current();
+    var pkgRadio = form.querySelector('input[name="pkg"]:checked');
+    var pkgName = pkgRadio ? (pkgRadio.getAttribute('data-label') || '').split('—')[0].trim() : '';
+    var addonNames = [];
+    form.querySelectorAll('input[name="addon"]:checked').forEach(function(a){
+      var n = (a.getAttribute('data-label') || '').split('—')[0].trim();
+      if (n) addonNames.push(n);
+    });
+    var topicEl = document.getElementById('topic');
+    var typeEl = document.getElementById('videoType');
+    var sizeEl = document.getElementById('videoSize');
+    var lenEl2 = document.getElementById('videoLength');
+    var langRadio = form.querySelector('input[name="lang"]:checked');
+    return {
+      client_email: clientEmail,
+      package: pkgName,
+      addons: addonNames.join(', '),
+      total: c.total,
+      topic: topicEl ? topicEl.value.trim() : '',
+      video_type: (typeEl ? typeEl.value : '') + (sizeEl && sizeEl.value ? ' · ' + sizeEl.value : '') + (lenEl2 && lenEl2.value ? ' · ' + lenEl2.value + ' min' : ''),
+      language: langRadio ? langRadio.value : '',
+      status: 'Received'
+    };
+  }
+
+  function insertOrder(client, clientEmail){
+    return new Promise(function(resolve){
+      try {
+        var p = client.from('orders').insert(buildOrderRow(clientEmail));
+        if (p && p.then) {
+          p.then(function(res){ resolve(!(res && res.error)); }, function(){ resolve(false); });
+        } else {
+          resolve(true);
+        }
+      } catch (e) { resolve(false); }
+    });
+  }
+
+  function recordOrder(){
+    return new Promise(function(resolve){
+      try {
+        var client = window.idiotifySb;
+        var emailEl = document.getElementById('customerEmail');
+        var formEmail = emailEl ? emailEl.value.trim() : '';
+        if (!client || !client.auth || !client.from) { resolve(false); return; }
+        client.auth.getSession().then(function(res){
+          var session = res && res.data ? res.data.session : null;
+          var email = (session && session.user && session.user.email) ? session.user.email : formEmail;
+          insertOrder(client, email).then(resolve, function(){ resolve(false); });
+        }, function(){
+          // Session lookup failed — still save the order with the form email.
+          insertOrder(client, formEmail).then(resolve, function(){ resolve(false); });
+        });
+      } catch (e) { resolve(false); }
+    });
+  }
+
+  // ---- Also email the order via FormSubmit. Fire-and-forget: it is never
+  // awaited, its result is ignored, and it can never block or delay the
+  // Supabase insert or the success message.
+  function sendOrderEmail(){
+    try {
+      var nameEl = document.getElementById('customerName');
+      var emailEl = document.getElementById('customerEmail');
+      var topicEl = document.getElementById('topic');
+      var typeEl = document.getElementById('videoType');
+      var sizeEl2 = document.getElementById('videoSize');
+      var langRadio = form.querySelector('input[name="lang"]:checked');
+      var payload = {
+        name: nameEl ? nameEl.value.trim() : '',
+        email: emailEl ? emailEl.value.trim() : '',
+        package: hiddenPackage.value,
+        addons: hiddenAddons.value,
+        total: hiddenTotal.value,
+        topic: topicEl ? topicEl.value.trim() : '',
+        video_type: typeEl ? typeEl.value : '',
+        video_size: sizeEl2 ? sizeEl2.value : '',
+        video_length_minutes: (function(){ var l = document.getElementById('videoLength'); return l ? l.value : ''; })(),
+        language: langRadio ? langRadio.value : '',
+        _subject: 'New Idiotify Lab order'
+      };
+      var p = fetch('https://formsubmit.co/ajax/idiotifylab@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (p && p.then) p.then(function(){}, function(){});
+    } catch (e) { /* email notification is best-effort only */ }
+  }
+
+  // ---- Order submit: save to Supabase, email a copy, then show success ----
+  var successBox = document.getElementById('orderSuccess');
+  var errorBox = document.getElementById('orderError');
+  var submitBtn = document.getElementById('orderSubmitBtn');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    errorBox.hidden = true;
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '.6';
+    // Fire-and-forget email copy — never awaited, never blocks the insert
+    // or the success message below, whatever happens to it.
+    sendOrderEmail();
+    recordOrder().then(function(saved){
+      if (!saved) throw new Error('Order save failed');
+      form.hidden = true;
+      successBox.hidden = false;
+      successBox.focus();
+      successBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }).catch(function(){
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = '';
+      errorBox.hidden = false;
+      errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  applyFieldLang();
+  render();
+})();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+  var SUPABASE_URL = 'https://wnmpwgtxhelhmmjdmtyl.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_rTQKUOU5Apze560o0uZEaQ_OeNQs2MX';
+
+  var loggedOutEl = document.getElementById('portalLoggedOut');
+  var loggedInEl  = document.getElementById('portalLoggedIn');
+  var loginForm    = document.getElementById('portalLoginForm');
+  var registerForm = document.getElementById('portalRegisterForm');
+  var loginModeEl    = document.getElementById('portalLoginMode');
+  var registerModeEl = document.getElementById('portalRegisterMode');
+  var showRegisterBtn = document.getElementById('showRegisterBtn');
+  var showLoginBtn    = document.getElementById('showLoginBtn');
+  var regEmailInput = document.getElementById('portalRegEmail');
+  var regPassInput  = document.getElementById('portalRegPassword');
+  var emailInput  = document.getElementById('portalEmail');
+  var passInput   = document.getElementById('portalPassword');
+  var loginBtn    = document.getElementById('portalLoginBtn');
+  var registerBtn = document.getElementById('portalRegisterBtn');
+  var logoutBtn   = document.getElementById('portalLogoutBtn');
+  var userEmailEl = document.getElementById('portalUserEmail');
+  var msgEl       = document.getElementById('portalMsg');
+  var listEl      = document.getElementById('videoList');
+  var emptyEl     = document.getElementById('portalEmpty');
+  var loadingEl   = document.getElementById('portalLoading');
+  var nameInput   = document.getElementById('portalName');
+  var dobInput    = document.getElementById('portalDob');
+  var countrySel  = document.getElementById('portalCountry');
+  var phoneInput  = document.getElementById('portalPhone');
+  var welcomeEl   = document.getElementById('portalWelcome');
+  var orderListEl   = document.getElementById('orderList');
+  var ordersEmptyEl = document.getElementById('ordersEmpty');
+  var ordersLoadEl  = document.getElementById('ordersLoading');
+  var payListEl     = document.getElementById('paymentList');
+  var payEmptyEl    = document.getElementById('paymentsEmpty');
+  var payLoadEl     = document.getElementById('paymentsLoading');
+  var tabBtns = {
+    orders:   document.getElementById('tabBtnOrders'),
+    videos:   document.getElementById('tabBtnVideos'),
+    payments: document.getElementById('tabBtnPayments')
+  };
+  var panels = {
+    orders:   document.getElementById('panelOrders'),
+    videos:   document.getElementById('panelVideos'),
+    payments: document.getElementById('panelPayments')
+  };
+
+  function isSi(){ return document.body.classList.contains('si'); }
+  function txt(en, si){ return isSi() ? si : en; }
+
+  // Bilingual texts for messages generated by script (not covered by the t-en/t-si spans).
+  var T = {
+    confirmEmail: {
+      en: 'Check your email and tap the confirmation link to finish registering.',
+      si: 'ඔයාගේ email එක බලලා, එහි තියෙන තහවුරු කරන link එක ඔබලා ලියාපදිංචිය ඉවර කරන්න.'
+    },
+    registeredIn: {
+      en: 'Registration complete — you are now logged in.',
+      si: 'ලියාපදිංචිය ඉවරයි — දැන් ඔයා log in වෙලා.'
+    },
+    needBoth: {
+      en: 'Please enter your email address and a password.',
+      si: 'කරුණාකර ඔයාගේ email ලිපිනය සහ මුරපදයක් දාන්න.'
+    },
+    loadError: {
+      en: 'Sorry — your videos could not be loaded. Please reload the page and try again.',
+      si: 'සමාවෙන්න — ඔයාගේ වීඩියෝ load කරන්න බැරි වුණා. කරුණාකර page එක reload කරලා ආයෙත් උත්සාහ කරන්න.'
+    },
+    unavailable: {
+      en: 'The portal could not connect. Please check your internet connection and reload the page.',
+      si: 'Portal එකට සම්බන්ධ වෙන්න බැරි වුණා. කරුණාකර internet connection එක check කරලා page එක reload කරන්න.'
+    },
+    watch:     { en: 'Watch / Download', si: 'බලන්න / Download කරන්න' },
+    inProgress:{ en: 'In progress', si: 'හදමින් පවතිනවා' },
+    received:  { en: 'Received', si: 'ලැබුණා' },
+    approved:  { en: 'Approved', si: 'අනුමතයි' },
+    finalizing:{ en: 'Finalizing', si: 'අවසන් කරමින්' },
+    delivered: { en: 'Delivered', si: 'බාර දුන්නා' },
+    pending:   { en: 'Pending', si: 'බලාපොරොත්තුවෙන්' },
+    paid:      { en: 'Paid', si: 'ගෙවලා තියෙනවා' },
+    unpaid:    { en: 'Unpaid', si: 'ගෙවලා නෑ' },
+    completed: { en: 'Completed', si: 'ඉවරයි' },
+    cancelled: { en: 'Cancelled', si: 'අවලංගුයි' },
+    refunded:  { en: 'Refunded', si: 'මුදල ආපසු ගෙවලා' },
+    confirmed: { en: 'Confirmed', si: 'තහවුරුයි' },
+    needProfile: {
+      en: 'To register, please fill in your full name, date of birth, country and phone number as well.',
+      si: 'ලියාපදිංචි වෙන්න නම්, කරුණාකර ඔයාගේ සම්පූර්ණ නම, උපන් දිනය, රට සහ දුරකථන අංකයත් පුරවන්න.'
+    },
+    ordersError: {
+      en: 'Sorry — your orders could not be loaded. Please reload the page and try again.',
+      si: 'සමාවෙන්න — ඔයාගේ ඕඩර් load කරන්න බැරි වුණා. කරුණාකර page එක reload කරලා ආයෙත් උත්සාහ කරන්න.'
+    },
+    paymentsError: {
+      en: 'Sorry — your payment history could not be loaded. Please reload the page and try again.',
+      si: 'සමාවෙන්න — ඔයාගේ ගෙවීම් ඉතිහාසය load කරන්න බැරි වුණා. කරුණාකර page එක reload කරලා ආයෙත් උත්සාහ කරන්න.'
+    },
+    welcome:   { en: 'Welcome, ', si: 'ආයුබෝවන්, ' },
+    namePh:    { en: 'Your full name', si: 'ඔයාගේ සම්පූර්ණ නම' },
+    phonePh:   { en: '+94 7X XXX XXXX', si: '+94 7X XXX XXXX' },
+    emailPh:   { en: 'you@example.com', si: 'you@example.com' },
+    passPh:    { en: 'Your password', si: 'ඔයාගේ මුරපදය' }
+  };
+  function tt(key){ return isSi() ? T[key].si : T[key].en; }
+
+  var msgKey = null, msgRaw = null, msgKind = '';
+  function showMsg(key, kind, raw){
+    msgKey = key || null; msgRaw = raw || null; msgKind = kind || '';
+    if (!msgKey && !msgRaw) { msgEl.className = 'portal-msg'; msgEl.textContent = ''; return; }
+    msgEl.className = 'portal-msg show ' + msgKind;
+    msgEl.textContent = msgRaw ? msgRaw : tt(msgKey);
+  }
+
+  function setBusy(busy){
+    loginBtn.disabled = busy; registerBtn.disabled = busy;
+    loginBtn.style.opacity = busy ? '.6' : ''; registerBtn.style.opacity = busy ? '.6' : '';
+  }
+
+  var STEP_LABELS = {
+    en: ['Received', 'Approved', 'Processing', 'Finalizing', 'Delivered'],
+    si: ['ලැබුණා', 'අනුමතයි', 'හදමින්', 'අවසන් කරමින්', 'බාර දුන්නා']
+  };
+  function orderStepIndex(raw){
+    var low = String(raw || '').trim().toLowerCase();
+    if (low === 'received' || low === 'pending' || low === '') return 1;
+    if (low === 'approved' || low === 'confirmed') return 2;
+    if (low === 'processing' || low === 'in progress' || low === 'in_progress') return 3;
+    if (low === 'finalizing' || low === 'finalising') return 4;
+    if (low === 'delivered' || low === 'completed' || low === 'complete' || low === 'done') return 5;
+    return 1;
+  }
+  function buildStepper(statusRaw){
+    var current = orderStepIndex(statusRaw);
+    var labels = isSi() ? STEP_LABELS.si : STEP_LABELS.en;
+    var wrap = document.createElement('div');
+    wrap.className = 'order-stepper';
+    wrap.setAttribute('role', 'img');
+    wrap.setAttribute('aria-label', (isSi() ? 'ඕඩර් එකේ තත්ත්වය: ' : 'Order progress: ') + labels[current - 1] + ' — ' + current + ' / 5');
+    var stepper = document.createElement('div');
+    stepper.className = 'stepper';
+    var rail = document.createElement('div');
+    rail.className = 'stepper-rail';
+    var fill = document.createElement('div');
+    fill.className = 'stepper-fill';
+    fill.style.width = ((current - 1) / 4 * 100) + '%';
+    rail.appendChild(fill);
+    stepper.appendChild(rail);
+    var stepsEl = document.createElement('div');
+    stepsEl.className = 'stepper-steps';
+    labels.forEach(function(label, i){
+      var n = i + 1;
+      var step = document.createElement('div');
+      var state = n < current ? 'is-done' : (n === current ? 'is-current' : 'is-todo');
+      step.className = 'stepper-step ' + state;
+      var dot = document.createElement('span');
+      dot.className = 'stepper-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      if (n < current || (current === 5 && n === 5)) {
+        dot.textContent = '✓';
+      } else {
+        dot.textContent = String(n);
+      }
+      var lab = document.createElement('span');
+      lab.className = 'stepper-label';
+      lab.textContent = label;
+      step.appendChild(dot);
+      step.appendChild(lab);
+      stepsEl.appendChild(step);
+    });
+    stepper.appendChild(stepsEl);
+    wrap.appendChild(stepper);
+    return wrap;
+  }
+
+  function statusLabel(raw){
+    var s = String(raw || '').trim();
+    var low = s.toLowerCase();
+    if (low === 'received') return tt('received');
+    if (low === 'approved') return tt('approved');
+    if (low === 'finalizing' || low === 'finalising') return tt('finalizing');
+    if (low === 'delivered' || low === 'done') return tt('delivered');
+    if (low === 'in progress' || low === 'in_progress' || low === 'processing') return tt('inProgress');
+    if (low === 'pending') return tt('pending');
+    if (low === 'paid') return tt('paid');
+    if (low === 'unpaid') return tt('unpaid');
+    if (low === 'completed' || low === 'complete') return tt('completed');
+    if (low === 'cancelled' || low === 'canceled') return tt('cancelled');
+    if (low === 'refunded') return tt('refunded');
+    if (low === 'confirmed') return tt('confirmed');
+    return s || tt('pending');
+  }
+
+  var lastRows = null;
+  function renderVideos(rows){
+    lastRows = rows;
+    listEl.innerHTML = '';
+    if (!rows || !rows.length) { emptyEl.hidden = false; return; }
+    emptyEl.hidden = true;
+    rows.forEach(function(row){
+      var item = document.createElement('div');
+      item.className = 'video-row';
+
+      var info = document.createElement('div');
+      info.className = 'v-info';
+      var title = document.createElement('p');
+      title.className = 'v-title';
+      title.textContent = row.title || txt('Untitled video', 'නමක් නැති වීඩියෝ එකක්');
+      info.appendChild(title);
+
+      var pill = document.createElement('span');
+      var low = String(row.status || '').trim().toLowerCase();
+      pill.className = 'status-pill' + (low === 'delivered' ? ' delivered' : '');
+      pill.textContent = statusLabel(row.status);
+      info.appendChild(pill);
+
+      if (row.note) {
+        var note = document.createElement('p');
+        note.className = 'v-note';
+        note.textContent = row.note;
+        info.appendChild(note);
+      }
+      item.appendChild(info);
+
+      if (row.drive_url) {
+        var a = document.createElement('a');
+        a.className = 'btn small';
+        a.href = row.drive_url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = tt('watch');
+        item.appendChild(a);
+      }
+      listEl.appendChild(item);
+    });
+  }
+
+  function fmtRs(n){
+    var num = Number(n);
+    if (n === null || n === undefined || isNaN(num)) return 'Rs. 0';
+    return 'Rs. ' + num.toLocaleString('en-US');
+  }
+  function fmtDate(iso){
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    var opts = { day: 'numeric', month: 'short', year: 'numeric' };
+    try { return d.toLocaleDateString(isSi() ? 'si-LK' : 'en-GB', opts); }
+    catch (e) { return d.toLocaleDateString('en-GB', opts); }
+  }
+  function isDoneStatus(raw){
+    var low = String(raw || '').trim().toLowerCase();
+    return low === 'delivered' || low === 'paid' || low === 'completed' || low === 'complete' || low === 'done';
+  }
+  function buildRow(titleText, statusRaw, noteText, dateText, amountText){
+    var item = document.createElement('div');
+    item.className = 'video-row';
+    var info = document.createElement('div');
+    info.className = 'v-info';
+    var title = document.createElement('p');
+    title.className = 'v-title';
+    title.textContent = titleText;
+    info.appendChild(title);
+    var pill = document.createElement('span');
+    pill.className = 'status-pill' + (isDoneStatus(statusRaw) ? ' delivered' : '');
+    pill.textContent = statusLabel(statusRaw);
+    info.appendChild(pill);
+    if (dateText) {
+      var meta = document.createElement('span');
+      meta.className = 'v-meta';
+      meta.textContent = dateText;
+      info.appendChild(meta);
+    }
+    if (noteText) {
+      var note = document.createElement('p');
+      note.className = 'v-note';
+      note.textContent = noteText;
+      info.appendChild(note);
+    }
+    item.appendChild(info);
+    if (amountText) {
+      var amt = document.createElement('span');
+      amt.className = 'v-amount';
+      amt.textContent = amountText;
+      item.appendChild(amt);
+    }
+    return item;
+  }
+
+  var lastOrders = null;
+  function renderOrders(rows){
+    lastOrders = rows;
+    orderListEl.innerHTML = '';
+    if (!rows || !rows.length) { ordersEmptyEl.hidden = false; return; }
+    ordersEmptyEl.hidden = true;
+    rows.forEach(function(row){
+      var item = buildRow(
+        row.package || txt('Order', 'ඕඩර් එකක්'),
+        row.status,
+        row.topic || '',
+        fmtDate(row.created_at),
+        fmtRs(row.total)
+      );
+      item.appendChild(buildStepper(row.status));
+      orderListEl.appendChild(item);
+    });
+  }
+
+  var lastPayments = null;
+  function renderPayments(rows){
+    lastPayments = rows;
+    payListEl.innerHTML = '';
+    if (!rows || !rows.length) { payEmptyEl.hidden = false; return; }
+    payEmptyEl.hidden = true;
+    rows.forEach(function(row){
+      payListEl.appendChild(buildRow(
+        row.description || txt('Payment', 'ගෙවීමක්'),
+        row.status,
+        row.method || '',
+        fmtDate(row.created_at),
+        fmtRs(row.amount)
+      ));
+    });
+  }
+
+  function renderWelcome(){
+    welcomeEl.textContent = '';
+    if (!currentUser) return;
+    var name = (currentUser.user_metadata && currentUser.user_metadata.full_name) || '';
+    var display = name || currentUser.email || '';
+    welcomeEl.appendChild(document.createTextNode(tt('welcome')));
+    var b = document.createElement('b');
+    b.textContent = display;
+    welcomeEl.appendChild(b);
+  }
+
+  var sb = null;
+  if (window.supabase && window.supabase.createClient) {
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  }
+  // Shared with the order form, which saves portal orders after a successful order.
+  window.idiotifySb = sb;
+
+  var currentUser = null;
+  function showLoggedOut(){
+    currentUser = null;
+    loggedInEl.hidden = true;
+    loggedOutEl.hidden = false;
+    listEl.innerHTML = ''; emptyEl.hidden = true; loadingEl.hidden = true;
+    lastRows = null;
+    orderListEl.innerHTML = ''; ordersEmptyEl.hidden = true; ordersLoadEl.hidden = true;
+    payListEl.innerHTML = ''; payEmptyEl.hidden = true; payLoadEl.hidden = true;
+    lastOrders = null; lastPayments = null;
+    welcomeEl.textContent = '';
+    setTabUI('orders');
+    loginModeEl.hidden = false;
+    registerModeEl.hidden = true;
+  }
+
+  function loadVideos(){
+    if (!sb || !currentUser) return;
+    loadingEl.hidden = false; emptyEl.hidden = true; listEl.innerHTML = '';
+    sb.from('deliveries')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .then(function(res){
+        loadingEl.hidden = true;
+        if (res.error) { showMsg('loadError', 'err'); emptyEl.hidden = false; return; }
+        renderVideos(res.data || []);
+      });
+  }
+
+  function loadOrders(){
+    if (!sb || !currentUser) return;
+    ordersLoadEl.hidden = false; ordersEmptyEl.hidden = true; orderListEl.innerHTML = '';
+    sb.from('orders')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .then(function(res){
+        ordersLoadEl.hidden = true;
+        if (res.error) { showMsg('ordersError', 'err'); ordersEmptyEl.hidden = false; return; }
+        renderOrders(res.data || []);
+      });
+  }
+
+  function loadPayments(){
+    if (!sb || !currentUser) return;
+    payLoadEl.hidden = false; payEmptyEl.hidden = true; payListEl.innerHTML = '';
+    sb.from('payments')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .then(function(res){
+        payLoadEl.hidden = true;
+        if (res.error) { showMsg('paymentsError', 'err'); payEmptyEl.hidden = false; return; }
+        renderPayments(res.data || []);
+      });
+  }
+
+  var activeTab = 'orders';
+  function setTabUI(name){
+    activeTab = name;
+    Object.keys(tabBtns).forEach(function(k){
+      var on = k === name;
+      tabBtns[k].classList.toggle('active', on);
+      tabBtns[k].setAttribute('aria-selected', String(on));
+      panels[k].hidden = !on;
+    });
+  }
+  function activateTab(name){
+    setTabUI(name);
+    if (!currentUser) return;
+    if (name === 'orders') loadOrders();
+    else if (name === 'videos') loadVideos();
+    else if (name === 'payments') loadPayments();
+  }
+  Object.keys(tabBtns).forEach(function(k){
+    tabBtns[k].addEventListener('click', function(){ activateTab(k); });
+  });
+
+  function showLoggedIn(user){
+    currentUser = user;
+    userEmailEl.textContent = user.email || '';
+    renderWelcome();
+    loggedOutEl.hidden = true;
+    loggedInEl.hidden = false;
+    // Load every tab's data as the portal opens; My Orders is the default tab.
+    setTabUI('orders');
+    loadOrders();
+    loadVideos();
+    loadPayments();
+  }
+
+  if (!sb) {
+    showMsg('unavailable', 'err');
+  } else {
+    // Restore an existing session so a returning client stays logged in.
+    sb.auth.getSession().then(function(res){
+      var session = res && res.data ? res.data.session : null;
+      if (session && session.user) showLoggedIn(session.user); else showLoggedOut();
+    });
+    sb.auth.onAuthStateChange(function(event, session){
+      if (session && session.user) {
+        if (!currentUser || currentUser.id !== session.user.id) showLoggedIn(session.user);
+      } else {
+        showLoggedOut();
+      }
+    });
+  }
+
+  loginForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!sb) { showMsg('unavailable', 'err'); return; }
+    var email = emailInput.value.trim();
+    var password = passInput.value;
+    if (!email || !password) { showMsg('needBoth', 'err'); return; }
+    setBusy(true); showMsg(null);
+    sb.auth.signInWithPassword({ email: email, password: password }).then(function(res){
+      setBusy(false);
+      if (res.error) { showMsg(null, 'err', res.error.message); return; }
+      showMsg(null);
+      if (res.data && res.data.user) showLoggedIn(res.data.user);
+    });
+  });
+
+  registerForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!sb) { showMsg('unavailable', 'err'); return; }
+    var email = regEmailInput.value.trim();
+    var password = regPassInput.value;
+    if (!email || !password) { showMsg('needBoth', 'err'); return; }
+    var fullName = nameInput.value.trim();
+    var dob = dobInput.value;
+    var country = countrySel.value;
+    var phone = phoneInput.value.trim();
+    if (!fullName || !dob || !country || !phone) { showMsg('needProfile', 'err'); return; }
+    setBusy(true); showMsg(null);
+    sb.auth.signUp({
+      email: email,
+      password: password,
+      options: { data: { full_name: fullName, date_of_birth: dob, country: country, phone_number: phone } }
+    }).then(function(res){
+      setBusy(false);
+      if (res.error) { showMsg(null, 'err', res.error.message); return; }
+      if (res.data && res.data.session && res.data.user) {
+        showMsg('registeredIn', 'ok');
+        showLoggedIn(res.data.user);
+      } else {
+        showMsg('confirmEmail', 'ok');
+      }
+    });
+  });
+
+  function setPortalMode(mode){
+    var reg = mode === 'register';
+    loginModeEl.hidden = reg;
+    registerModeEl.hidden = !reg;
+    showMsg(null);
+  }
+  showRegisterBtn.addEventListener('click', function(){ setPortalMode('register'); nameInput.focus(); });
+  showLoginBtn.addEventListener('click', function(){ setPortalMode('login'); emailInput.focus(); });
+
+  logoutBtn.addEventListener('click', function(){
+    if (!sb) { showLoggedOut(); return; }
+    sb.auth.signOut().then(function(){ showMsg(null); showLoggedOut(); });
+  });
+
+  function applyPlaceholders(){
+    nameInput.placeholder = tt('namePh');
+    phoneInput.placeholder = tt('phonePh');
+    emailInput.placeholder = tt('emailPh');
+    passInput.placeholder = tt('passPh');
+    regEmailInput.placeholder = tt('emailPh');
+    regPassInput.placeholder = tt('passPh');
+    var firstOpt = countrySel.options[0];
+    if (firstOpt) {
+      var t = isSi() ? firstOpt.getAttribute('data-si') : firstOpt.getAttribute('data-en');
+      if (t) firstOpt.textContent = t;
+    }
+  }
+  applyPlaceholders();
+
+  // Re-render dynamic portal text when the EN | සිංහල toggle is used
+  // (these listeners run after the main toggle handler, so body.si is already updated).
+  ['langEn', 'langSi'].forEach(function(id){
+    var b = document.getElementById(id);
+    if (b) b.addEventListener('click', function(){
+      applyPlaceholders();
+      if (msgKey || msgRaw) showMsg(msgKey, msgKind, msgRaw);
+      if (lastRows) renderVideos(lastRows);
+      renderWelcome();
+      if (lastOrders) renderOrders(lastOrders);
+      if (lastPayments) renderPayments(lastPayments);
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var VIEWS = ['home', 'order', 'portal', 'policies'];
+  var sections = document.querySelectorAll('[data-view]');
+  var sticky = document.querySelector('.sticky-order');
+  var current = 'home';
+
+  function viewFromUrl(){
+    try {
+      var p = new URLSearchParams(window.location.search).get('page');
+      if (VIEWS.indexOf(p) >= 0) return p;
+    } catch (e) {}
+    return 'home';
+  }
+
+  function showView(name, opts){
+    opts = opts || {};
+    if (VIEWS.indexOf(name) < 0) name = 'home';
+    current = name;
+    sections.forEach(function(sec){
+      sec.hidden = sec.getAttribute('data-view') !== name;
+    });
+    document.querySelectorAll('.nav-view-link').forEach(function(a){
+      var on = a.getAttribute('data-nav-view') === name;
+      a.classList.toggle('active', on);
+      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    if (sticky) sticky.style.display = (name === 'order') ? 'none' : '';
+    if (opts.push) {
+      try { history.pushState({ page: name }, '', '?page=' + name + window.location.hash); } catch (e) {}
+    }
+    if (opts.scrollTarget) {
+      var el = document.getElementById(opts.scrollTarget);
+      if (el) { el.scrollIntoView(); return; }
+    }
+    if (opts.scroll !== false) window.scrollTo(0, 0);
+  }
+  window.idiotifyShowView = showView;
+
+  // Open the view named in the URL query string (default: Home).
+  // The hash is never touched: Supabase auth confirmation links use it.
+  showView(viewFromUrl(), { push: false });
+
+  window.addEventListener('popstate', function(){
+    showView(viewFromUrl(), { push: false });
+  });
+
+  document.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a') : null;
+    if (!a) return;
+    var v = a.getAttribute('data-nav-view');
+    if (v) { e.preventDefault(); showView(v, { push: true }); return; }
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('?page=') === 0) {
+      var m = href.match(/page=(home|order|portal|policies)/);
+      if (m) { e.preventDefault(); showView(m[1], { push: true }); }
+      return;
+    }
+    if (href.charAt(0) === '#' && href.length > 1) {
+      var id = href.slice(1);
+      if (id === 'order') { e.preventDefault(); showView('order', { push: true }); return; }
+      if (id === 'policies' || id === 'terms' || id === 'refunds' || id === 'privacy') {
+        e.preventDefault();
+        var switchingP = current !== 'policies';
+        showView('policies', { push: switchingP, scroll: false });
+        setTimeout(function(){
+          var pel = document.getElementById(id);
+          if (pel && id !== 'policies') pel.scrollIntoView(); else window.scrollTo(0, 0);
+        }, 0);
+        return;
+      }
+      if (id === 'portal') { e.preventDefault(); showView('portal', { push: true }); return; }
+      if (id === 'top') { e.preventDefault(); showView('home', { push: true }); return; }
+      // A section anchor inside the Home view: go Home first, then scroll to it.
+      e.preventDefault();
+      var switching = current !== 'home';
+      showView('home', { push: switching, scroll: false });
+      setTimeout(function(){
+        var el = document.getElementById(id);
+        if (el) el.scrollIntoView(); else window.scrollTo(0, 0);
+      }, 0);
+    }
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var videos = Array.prototype.slice.call(document.querySelectorAll('video[data-sample-autoplay]'));
+  if (!videos.length || !('IntersectionObserver' in window)) return;
+
+  var state = new Map();
+
+  var observer = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      var video = entry.target;
+      var s = state.get(video);
+      if (!s || s.userControlled) return;
+      if (entry.isIntersecting) {
+        // Play muted, autoplay-style, when the sample scrolls into view.
+        video.muted = true;
+        if (video.paused) {
+          s.programmatic = true;
+          try {
+            var p = video.play();
+            if (p && typeof p.then === 'function') {
+              // The 'play' event consumes the programmatic flag first; if it
+              // has not, clearing here (playback has begun) is still safe.
+              p.then(function(){ s.programmatic = false; }, function(){ s.programmatic = false; });
+            } else {
+              setTimeout(function(){ s.programmatic = false; }, 1000);
+            }
+          } catch (e) { s.programmatic = false; }
+        }
+      } else if (!video.paused) {
+        // Pause when the sample scrolls out of view.
+        s.programmatic = true;
+        try { video.pause(); } catch (e) { s.programmatic = false; }
+        setTimeout(function(){ s.programmatic = false; }, 1000);
+      }
+    });
+  }, { threshold: 0.25 });
+
+  videos.forEach(function(video){
+    var s = { userControlled: false, programmatic: false };
+    state.set(video, s);
+    video.muted = true;
+
+    function markUserControlled(){
+      if (s.userControlled) return;
+      s.userControlled = true;
+      try { observer.unobserve(video); } catch (e) {}
+    }
+    s.markUserControlled = markUserControlled;
+
+    // Any direct interaction with the player hands control to the visitor:
+    // stop auto-pausing (and auto-playing) this video from then on.
+    video.addEventListener('pointerdown', markUserControlled);
+    video.addEventListener('keydown', markUserControlled);
+    video.addEventListener('volumechange', function(){
+      if (!video.muted) markUserControlled();
+    });
+    video.addEventListener('play', function(){
+      if (s.programmatic) { s.programmatic = false; return; }
+      markUserControlled();
+    });
+    video.addEventListener('pause', function(){
+      if (s.programmatic) { s.programmatic = false; return; }
+      markUserControlled();
+    });
+
+    observer.observe(video);
+  });
+})();
+</script>
+<script>
+(function(){
+  var cform = document.getElementById('contactForm');
+  if (!cform) return;
+  var okBox = document.getElementById('contactSuccess');
+  var errBox = document.getElementById('contactError');
+  var btn = document.getElementById('contactSubmit');
+  cform.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var name = document.getElementById('contactName').value.trim();
+    var email = document.getElementById('contactEmail').value.trim();
+    var msg = document.getElementById('contactMsg').value.trim();
+    if (!name || !email || !msg) { errBox.hidden = false; okBox.hidden = true; return; }
+    btn.disabled = true;
+    fetch('https://formsubmit.co/ajax/idiotifylab@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name: name, email: email, message: msg, _subject: 'New Idiotify Lab message', _replyto: email })
+    }).then(function(res){
+      btn.disabled = false;
+      if (res && res.ok) { okBox.hidden = false; errBox.hidden = true; cform.reset(); }
+      else { errBox.hidden = false; okBox.hidden = true; }
+    }, function(){
+      btn.disabled = false;
+      errBox.hidden = false; okBox.hidden = true;
+    });
+  });
+})();
+</script>
+</body>
+</html>
